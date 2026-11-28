@@ -372,7 +372,7 @@ optional84.append(a);}
 a.append(guideCheck('v84.gobstones.extra.1.0','Modelo de Quiromancia — página Revelio — Sobe até à Sala de Adivinhação e lança Revelio junto ao modelo.'));
 a.append(guideCheck('v96.divination.palmistry.chest','Baú normal — Sala de Adivinhação, atrás do Modelo de Quiromancia. Abre-o nesta visita à sala (localização confirmada durante o jogo).'));
 a.append(guideCheck('v84.gobstones.extra.1.1','Página voadora — vigas de madeira — Perto da Chama de Flu da Sala de Adivinhação, entra na zona das vigas e usa Accio na página voadora.'));
-const rules95=document.createElement('details');rules95.className='area78';rules95.open=true;const rulesHead95=document.createElement('summary');rulesHead95.textContent='📖 Primeiro: recolher as instruções de Aritmância';rules95.append(rulesHead95);rules95.append(guideCheck('v95.arith.rules','Antes de resolver qualquer porta: a partir da Chama de Flu da Sala de Adivinhação, segue pelo passadiço de madeira, vira à direita na bifurcação e procura o quadro de ardósia com símbolos. Abre a pequena arca junto ao quadro e recolhe a Página do Guia de Estudo de Aritmância. Consulta a correspondência entre símbolos e números.'));a.append(rules95);arithPanel90(a,'divination');arithPanel90(a,'charms');arithPanel90(a,'central');optional84.append(a);}
+optional84.append(a);}
 {const a=document.createElement('details');a.className='area78';const h=document.createElement('summary');h.textContent='Torre de Ravenclaw';a.append(h);
 a.append(guideCheck('v84.gobstones.extra.2.0','Busto de Ravenclaw — página Revelio — Na escadaria perto da Chama de Flu, lança Revelio diante do busto branco.'));
 a.append(guideCheck('v84.gobstones.extra.2.1','Batente de Ravenclaw — página Revelio — Na porta da sala comum com o grande corvo dourado, usa Revelio.'));
@@ -1269,10 +1269,16 @@ if(selectedMini55===null){
  if(selectedMini55===-1){miniPanel55.appendChild(puzzles);}
  else {const i=selectedMini55,entry=miniLists[i];if(entry){const h=document.createElement('h3');h.textContent=miniTitles55[i]||entry.title;miniPanel55.appendChild(h);const list=document.createElement('div');list.className='items';const q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;entry.items.forEach((label,j)=>{const id='v18.minipuzzle.'+i+'.'+j;if(inStory51(id))return;const checked=!!state['guide:'+id];if(q&&!label.toLowerCase().includes(q)||f==='todo'&&checked||f==='done'&&!checked)return;list.appendChild(guideCheck(id,label));});miniPanel55.appendChild(list);const a=document.createElement('a');a.href=entry.source;a.target='_blank';a.rel='noopener';a.textContent='Consultar guia de origem / mapas';miniPanel55.appendChild(a);}}
 }
+const arithVisit97=document.createElement('section');arithVisit97.className='group';
+const arithTitle97=document.createElement('h3');arithTitle97.textContent='📖 Aritmância — visita independente à Sala de Adivinhação';arithVisit97.append(arithTitle97);
+const arithDesc97=document.createElement('p');arithDesc97.textContent='Este desvio não faz parte da missão Montes de Gobstones. Faz esta visita quando decidires explorar o passadiço da Sala de Adivinhação. Primeiro recolhe as instruções, depois resolve as portas. As restantes portas surgirão em visitas posteriores às suas zonas.';arithVisit97.append(arithDesc97);
+const a=arithVisit97;
+const rules95=document.createElement('details');rules95.className='area78';rules95.open=true;const rulesHead95=document.createElement('summary');rulesHead95.textContent='📖 Primeiro: recolher as instruções de Aritmância';rules95.append(rulesHead95);rules95.append(guideCheck('v95.arith.rules','Antes de resolver qualquer porta: a partir da Chama de Flu da Sala de Adivinhação, segue pelo passadiço de madeira, vira à direita na bifurcação e procura o quadro de ardósia com símbolos. Abre a pequena arca junto ao quadro e recolhe a Página do Guia de Estudo de Aritmância. Consulta a correspondência entre símbolos e números.'));a.append(rules95);arithPanel90(a,'divination');arithPanel90(a,'charms');arithPanel90(a,'central');
 const categoryDefs=[
  {name:'Visão geral',icon:'🏰',nodes:[nodes[0],nodes[1],nodes[2]]},
 
  {name:'Mini-puzzles e localizações',icon:'🧩',nodes:[miniPanel55]},
+ {name:'Aritmância — visita independente',icon:'🔢',nodes:[arithVisit97]},
  {name:'Desafios',icon:'🏅',nodes:[challengePanel]},
  {name:'Exploração e regiões',icon:'🗺️',nodes:[]},
  {name:'Baús e páginas',icon:'📦',nodes:[lootPanel]},

@@ -1,0 +1,1 @@
+v97: Instruções e portas de Aritmância removidas de Montes de Gobstones e colocadas em categoria de visita independente no Guia 100%, sem forçar uma missão cronologicamente incorreta. Identificadores anteriores mantidos. A distribuição pelas missões futuras requer confirmação do percurso.
