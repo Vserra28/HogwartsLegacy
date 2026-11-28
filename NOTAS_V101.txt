@@ -1,0 +1,1 @@
+v101: Seletor Sebastian/Natty na missão Bem-vindo a Hogsmeade, persistido por casa em hlCompanion101:<casa>. Instruções condicionais de encontro e recolha. IDs de colecionáveis e progresso anterior inalterados. Localizações exatas das páginas Revelio por percurso ainda por validar; não foram inventadas. Cache v101. Teste Android pendente.

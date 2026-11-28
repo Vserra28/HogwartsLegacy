@@ -231,7 +231,30 @@ const storyTitles47={"The Path to Hogwarts": "O caminho para Hogwarts", "Welcome
 const skipSteps47={"Welcome to Hogwarts": [0, 2, 3], "Professor Ronen’s Assignment": [1]};
 const skipItems47={"Charms Class": [0, 1], "Defence Against the Dark Arts Class": [0, 1], "Professor Ronen’s Assignment": [2], "Welcome to Hogsmeade": [0, 1], "Secrets of the Restricted Section": [2], "House-specific quest": [0, 1, 2, 3]};
 const skipExtras47={"Defence Against the Dark Arts Class":[0],"The Path to Hogwarts": [0, 1], "Professor Ronen’s Assignment": [0], "Welcome to Hogsmeade": [1], "Secrets of the Restricted Section": [0, 1], "Jackdaw’s Rest": [1]};
+// v101 — escolha independente por casa, sem alterar identificadores de colecionáveis.
+function companionKey101(){return 'hlCompanion101:'+house59;}
+function companion101(){try{return localStorage.getItem(companionKey101())==='natty'?'natty':'sebastian';}catch(_){return 'sebastian';}}
+function companionPanel101(body){
+ const panel=document.createElement('section');panel.className='mission-collection-panel';
+ const h=document.createElement('h4');h.textContent='🧭 Escolha da Professora Weasley — acompanhante para Hogsmeade';panel.appendChild(h);
+ const intro=document.createElement('p');intro.textContent='Seleciona o colega escolhido nesta partida. A escolha é guardada separadamente para cada casa de Hogwarts e não altera as caixas de conclusão anteriores.';panel.appendChild(intro);
+ const select=document.createElement('select');select.setAttribute('aria-label','Acompanhante escolhido');
+ [['sebastian','Sebastian Sallow'],['natty','Natsai Onai (Natty)']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.appendChild(o);});
+ select.value=companion101();select.style.maxWidth='100%';select.style.padding='10px';
+ panel.appendChild(select);
+ const route=document.createElement('div');route.className='guide-note';panel.appendChild(route);
+ function update(){
+  const natty=select.value==='natty';
+  route.textContent=natty
+   ? 'Percurso Natty: encontra Natsai Onai no Pátio da Transfiguração. Antes de saíres, verifica com Revelio os elementos acessíveis no pátio e usa Accio nas páginas voadoras que encontrares no caminho. Segue depois com Natty até Hogsmeade.'
+   : 'Percurso Sebastian: encontra Sebastian Sallow junto à entrada principal de Hogwarts. Antes de saíres, usa Revelio na zona de passagem e Accio nas páginas voadoras que encontrares. Segue depois com Sebastian até Hogsmeade.';
+ }
+ select.onchange=()=>{try{localStorage.setItem(companionKey101(),select.value)}catch(_){}update();};update();
+ const caveat=document.createElement('p');caveat.textContent='As páginas Revelio exatas junto a cada ponto de encontro ainda não foram individualmente verificadas. Não são criadas caixas fictícias nem se duplicam páginas existentes.';panel.appendChild(caveat);
+ body.appendChild(panel);
+}
 function missionChecklistFor(q,ci,qi,body){
+ if(q[0]==='Welcome to Hogsmeade')companionPanel101(body);
  const ref=document.createElement('a');ref.href='https://www.powerpyx.com/hogwarts-legacy-walkthrough-all-quests/';ref.target='_blank';ref.rel='noopener';ref.textContent='Guia de referência das missões (localizações ainda em revisão)';body.appendChild(ref);
 
  if(q[0]==='The Caretaker’s Lunar Lament'){arithPanel90(body,'faculty');arithPanel90(body,'transfiguration');}
