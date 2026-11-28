@@ -1,0 +1,1 @@
+v102: retirados os espelhos de mariposas do Pátio do Viaduto e do corredor da Sala Comum de Slytherin da missão Bem-vindo a Hogsmeade, onde não pertencem ao percurso natural até Sebastian/Natty. Os IDs e o progresso continuam no catálogo Guia 100%; não foram apagados nem reatribuídos a uma missão sem validação do percurso. Outros desvios ainda requerem auditoria.
