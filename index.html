@@ -304,7 +304,15 @@ function companionRoute103(body){
 }
 function missionChecklistFor(q,ci,qi,body){
  if(q[0]==='Weasley After Class')companionPanel101(body);
- if(q[0]==='Welcome to Hogsmeade')companionRoute103(body);
+ if(q[0]==='Welcome to Hogsmeade'){
+  companionRoute103(body);
+  // v111: baú normal confirmado pela jogadora, distinto da página voadora no mesmo local.
+  const tomes111=document.createElement('details');tomes111.className='area78';
+  const heading111=document.createElement('summary');heading111.textContent='📦 Hogsmeade — Tomes and Scrolls: baú exterior (1)';tomes111.appendChild(heading111);
+  const intro111=document.createElement('p');intro111.className='guide-note';intro111.textContent='Durante a visita a Tomes and Scrolls, verifica o exterior à esquerda da loja de livros. Esta recolha é um baú normal, não a página voadora que se encontra na mesma zona.';tomes111.appendChild(intro111);
+  tomes111.appendChild(guideCheck('v111.hogsmeade.tomes.left.normalchest','Baú normal (1) — Hogsmeade, exterior à esquerda da loja Tomes and Scrolls. Aproxima-te e abre-o. Não confundir com a página voadora que se apanha com Accio no mesmo local.'));
+  body.appendChild(tomes111);
+ }
  const ref=document.createElement('a');ref.href='https://www.powerpyx.com/hogwarts-legacy-walkthrough-all-quests/';ref.target='_blank';ref.rel='noopener';ref.textContent='Guia de referência das missões (localizações ainda em revisão)';body.appendChild(ref);
 
  // v106: recolhas exteriores adiadas para DEPOIS da viagem a Hogsmeade.

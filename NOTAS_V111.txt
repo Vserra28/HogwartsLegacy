@@ -1,0 +1,1 @@
+v111: baú normal exterior à esquerda da loja Tomes and Scrolls, em Bem-vindo a Hogsmeade, numa caixa individual. Diferenciado da página voadora Accio da mesma zona. Mantidos todos os IDs anteriores e cache v111. Não foi identificada entrada equivalente de baú no catálogo anterior; o ID novo não está ligado a entradas futuras por verificar. Teste Android pendente.
