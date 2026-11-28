@@ -1,0 +1,1 @@
+v96: acrescentado baú normal atrás do Modelo de Quiromancia na Sala de Adivinhação durante Montes de Gobstones, com checkbox individual. Outros baús nesta zona não foram confirmados como acessíveis; não foram inventados. Progresso/IDs anteriores mantidos. Cache v96. Teste Android pendente.\n

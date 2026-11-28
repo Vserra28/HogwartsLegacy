@@ -1,0 +1,1 @@
+v95: Em Montes de Gobstones, Sala de Adivinhação, recolha das regras de Aritmância é agora o primeiro painel e checkbox separado. Primeira porta não inclui mais a recolha das regras. IDs de portas mantidos. Base v94. Teste Android pendente.
