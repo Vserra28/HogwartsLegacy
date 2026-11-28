@@ -351,6 +351,19 @@ function missionChecklistFor(q,ci,qi,body){
   // Baú confirmado pela jogadora à entrada de Ollivanders: mesmo painel que a página Revelio da fachada.
   const oll114='🪄 Ollivanders';if(!groups114.has(oll114))groups114.set(oll114,[]);
   groups114.get(oll114).push(['v114.hogsmeade.ollivanders.entrance.chest','Baú normal — interior da loja Ollivanders, logo à entrada. Abre-o durante a visita para obteres a varinha.']);
+  // v116: os cinco quadros de mariposas de Hogsmeade já constam do catálogo
+  // de mini-puzzles (índices 15–19). Reutilizar os mesmos IDs para sincronizar progresso.
+  const moths116=[
+    ['🌿 Dogweed and Deathcap','v18.minipuzzle.1.15','Espelho de mariposa — dentro da Dogweed and Deathcap. Usa Lumos no espelho; encontra a mariposa no topo da chaminé, contornando a loja e subindo pelas rochas. Regressa com Lumos.'],
+    ['📍 Hogsmeade — Outras recolhas','v18.minipuzzle.1.16','Espelho de mariposa — sudeste de Hogsmeade, a norte da Chama de Flu Sul, junto a uma casa. A mariposa fica na zona relvada entre as casas à direita. Usa Lumos.'],
+    ['📍 Hogsmeade — Outras recolhas','v18.minipuzzle.1.17','Espelho de mariposa — beco sem saída atrás dos edifícios junto à Cabeça de Javali. A mariposa encontra-se no cais da estalagem junto à água. Usa Lumos.'],
+    ['📍 Hogsmeade — Outras recolhas','v18.minipuzzle.1.18','Espelho de mariposa — dentro do Moinho de Água, junto à roda. A mariposa está num candeeiro no caminho de regresso à vila. Usa Lumos.'],
+    ['📍 Hogsmeade — Outras recolhas','v18.minipuzzle.1.19','Espelho de mariposa — interior da loja abandonada The Old Fool, entre The Magic Neep e Dogweed and Deathcap. A mariposa está nas traseiras da loja. Usa Lumos.']
+  ];
+  for(const [area116,id116,description116] of moths116){
+    if(!groups114.has(area116))groups114.set(area116,[]);
+    if(!groups114.get(area116).some(([oldId])=>oldId===id116))groups114.get(area116).push([id116,description116]);
+  }
   const singles114=[];
   for(const [name,items] of groups114){
     if(name==='📍 Hogsmeade — Outras recolhas'||items.length===1){singles114.push(...items);continue;}
