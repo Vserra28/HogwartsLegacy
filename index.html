@@ -380,6 +380,25 @@ function missionChecklistFor(q,ci,qi,body){
     ['v117.hogsmeade.watermill.chest.2','Baú normal 2 — Moinho de Água. Localização exata no interior/exterior por confirmar.']
   );
   groups114.set(mill117,millItems117);
+  // v118: Cabeça de Javali — agrupar as duas páginas Revelio existentes,
+  // o espelho de mariposa existente e os três baús confirmados pela jogadora.
+  const hogsHead118='🐗 Cabeça de Javali';
+  const hogsHeadItems118=[];
+  const hogsHeadExisting118=new Set(['v13.revelio.3','v13.revelio.4','v18.minipuzzle.1.17']);
+  for(const [area118,entries118] of groups114){
+    const keep118=[];
+    for(const entry118 of entries118){
+      if(hogsHeadExisting118.has(entry118[0]))hogsHeadItems118.push(entry118);
+      else keep118.push(entry118);
+    }
+    groups114.set(area118,keep118);
+  }
+  hogsHeadItems118.push(
+    ['v118.hogsmeade.hogshead.dock.chest.1','Baú normal 1 — no cais junto à Cabeça de Javali. Abre-o durante a visita ao cais.'],
+    ['v118.hogsmeade.hogshead.dock.chest.2','Baú normal 2 — no cais junto à Cabeça de Javali; é distinto do primeiro baú.'],
+    ['v118.hogsmeade.hogshead.rear.chest','Baú normal 3 — no interior da Cabeça de Javali, na parte de trás da loja.']
+  );
+  groups114.set(hogsHead118,hogsHeadItems118);
   const singles114=[];
   for(const [name,items] of groups114){
     if(name==='📍 Hogsmeade — Outras recolhas'||items.length===1){singles114.push(...items);continue;}
