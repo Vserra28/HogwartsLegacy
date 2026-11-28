@@ -1,0 +1,1 @@
+v109: Adicionada Marcas de Queimadura no patamar superior das escadas do Átrio da Ala do Campanário, antes de Sebastian, com o ID existente v13.revelio.78 (página #79), sincronizado com o Guia 100%. Atualizada contagem local para 5 Revelio e 1 baú por confirmar. Outros IDs e progresso preservados; cache v109. Teste Android pendente.

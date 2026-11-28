@@ -266,7 +266,7 @@ function companionRoute103(body){
  // v104: bloco ANTES de partir, condicionado pela escolha na missão de Weasley.
  const before=document.createElement('details');before.className='area78';before.open=true;
  const summary=document.createElement('summary');summary.textContent='🏰 Antes de encontrares '+(natty?'Natty':'Sebastian')+' — recolhas por concluir';before.appendChild(summary);
- const intro=document.createElement('p');intro.className='guide-note';intro.textContent='Só faz estas recolhas se estiverem no teu trajeto atual. As caixas reutilizam os identificadores originais e ficam sincronizadas com o Guia 100%.';before.appendChild(intro);
+ const intro=document.createElement('p');intro.className='guide-note';intro.textContent='Recolhe apenas os itens acessíveis no teu trajeto antes de falares com o acompanhante. Mantêm-se os identificadores anteriores; algumas ligações ao Guia 100% ainda necessitam de validação.';before.appendChild(intro);
  if(natty){
   before.appendChild(guideCheck('v13.revelio.69','Revelio — Fonte com dragão, Pátio da Transfiguração. Usa Revelio junto à fonte, se ainda não recolheste esta página.'));
   before.appendChild(guideCheck('v13.flyingpages.26','Estátua Levioso — Arco sudeste do Pátio da Transfiguração, estátua à esquerda. Usa Levioso para obter a página, se ainda estiver por fazer.'));
@@ -274,12 +274,28 @@ function companionRoute103(body){
  }else{
   const note=document.createElement('p');note.textContent='Antes de encontrares Sebastian: apenas recolhas interiores acessíveis. A porta para o exterior está trancada antes da missão e não podes afastar-te do acompanhante durante o percurso. As recolhas exteriores ficam para depois de concluíres «Bem-vindo a Hogsmeade».';before.appendChild(note);
   const entries105=[
-   ['v105.seb.entrance.crest','Revelio — Brasão de Hogwarts (1): no Átrio de Entrada, desce as escadas e lança Revelio diante do grande brasão da escola.'],
    ['v105.seb.entrance.flying','Página voadora — Átrio de Entrada (1): olha para cima, junto ao teto e às colunas do átrio; usa Accio.'],
-   ['v105.seb.entrance.levioso.inside','Estátua Levioso — Átrio de Entrada (1): no interior, junto à parede do lado oriental e às escadas; usa Levioso na esfera.']
+   // Brasão e estátua Levioso retirados desta etapa: não encontrados no Átrio da Ala do Campanário.
   ];
   entries105.forEach(item=>before.appendChild(guideCheck(item[0],item[1])));
-  const caveat105=document.createElement('p');caveat105.className='guide-note';caveat105.textContent='Estas 3 páginas interiores estão identificadas na zona do Átrio de Entrada; confirma no jogo se estão no teu percurso direto. Os identificadores novos não estão ainda ligados a eventuais entradas equivalentes do catálogo; não assinales a mesma página duas vezes. Baús normais: quantidade por confirmar. Não incluir baús de olho antes de Desilusão.';before.appendChild(caveat105);
+  // v107: recolhas adicionais do átrio, identificadas por nome e ponto de referência.
+  // Permanecem como desvio interior opcional; não implicam acesso ao exterior.
+  const extra107=document.createElement('details');extra107.className='area78';
+  const heading107=document.createElement('summary');heading107.textContent='📜 Ala do Campanário — 6 páginas Revelio e 1 baú por confirmar';extra107.appendChild(heading107);
+  const note107=document.createElement('p');note107.className='guide-note';note107.textContent='Recolhas adicionais na zona interior do átrio: faz apenas as acessíveis antes de falares com Sebastian. Não precisas de sair do castelo. Algumas exigem aproximar-te das escadas ou do piso superior e não são objetivos da missão.';extra107.appendChild(note107);
+  const entries107=[
+   ['v107.seb.entrance.brokenbroom','Revelio — Vassoura Partida (1): no Átrio de Entrada da Ala do Campanário, junto à exposição de vassouras. Aproxima-te da vassoura partida e lança Revelio.'],
+   ['v107.seb.entrance.flattenedarmour','Revelio — Armadura Esmagada (1): junto à Vassoura Partida, observa a armadura exposta do lado oposto e usa Revelio.'],
+   ['v107.seb.entrance.threesistersbells','Revelio — Sinos das Três Irmãs (1): no átrio da Ala do Campanário, procura os três sinos junto à zona inferior das escadas e lança Revelio.'],
+   ['v107.seb.entrance.woodencat','Revelio — Gato de Madeira (1): na vitrina do piso superior do átrio, junto ao percurso das escadas. Usa Revelio se este desvio estiver acessível.'],
+   ['v107.seb.entrance.stairchest','Baú normal (1): atrás das escadas do átrio, perto da zona dos Sinos das Três Irmãs. Abre-o se conseguires alcançá-lo antes de falar com Sebastian.']
+  ];
+  entries107.forEach(item=>extra107.appendChild(guideCheck(item[0],item[1])));
+  // v109: usa o mesmo ID da página Revelio #79 do Guia 100%, evitando uma segunda caixa para a mesma página.
+  extra107.appendChild(guideCheck('v13.revelio.78','Revelio — Marcas de Queimadura (1): sobe as escadas à esquerda do Átrio da Ala do Campanário e, no patamar acima, procura a silhueta queimada na parede. Usa Revelio.'));
+  extra107.appendChild(guideCheck('v110.seb.belltower.goblinartefact','Revelio — Artefacto dos Duendes (1): no piso superior do Átrio da Ala do Campanário, procura o artefacto exposto numa vitrina e lança Revelio.')); 
+  before.appendChild(extra107);
+  const caveat105=document.createElement('p');caveat105.className='guide-note';caveat105.textContent='A página voadora já identificada mantém a marcação anterior. As seis páginas Revelio do Átrio da Ala do Campanário foram identificadas pela jogadora. O Brasão de Hogwarts e a estátua Levioso foram retirados desta etapa por não terem sido encontrados nesta zona. O baú atrás das escadas permanece por confirmar. A sincronização de algumas entradas com o Guia 100% ainda não foi verificada. Não incluir baús de olho antes de Desilusão.';before.appendChild(caveat105);
  }
  const outstanding=document.createElement('p');outstanding.className='guide-note';outstanding.textContent=natty?'Por confirmar neste percurso: baús normais, espelhos de mariposas e outras páginas Revelio. Baús de olho só depois de aprender Desilusão.':'Por confirmar: baús normais e restantes recolhas ao longo do percurso completo desde Weasley. Não há contagem fiável de baús. Baús de olho só depois de aprender Desilusão.';before.appendChild(outstanding);
  panel.appendChild(before);
