@@ -376,6 +376,14 @@ function missionChecklistFor(q,ci,qi,body){
   for(const entry123 of dogweedNew123){
     if(!dogweedItems123.some(([id])=>id===entry123[0]))dogweedItems123.push(entry123);
   }
+  // v124: baú interior de J. Pippin's Potions, reportado pela jogadora.
+  // Reutilizar o painel existente e conservar os IDs das páginas anteriores.
+  const pippin124='🧪 J. Pippin’s Potions';
+  if(!groups114.has(pippin124))groups114.set(pippin124,[]);
+  const pippinItems124=groups114.get(pippin124);
+  if(!pippinItems124.some(([id])=>id==='v124.hogsmeade.pippin.inside.chest')){
+    pippinItems124.push(['v124.hogsmeade.pippin.inside.chest','Baú normal — dentro da loja J. Pippin’s Potions. Abre-o durante a visita à loja de poções.']);
+  }
   // v117: agrupar as recolhas do Moinho de Água sem duplicar os IDs anteriores.
   const mill117='⚙️ Moinho de Água';
   const millItems117=[];

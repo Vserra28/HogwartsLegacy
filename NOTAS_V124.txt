@@ -1,0 +1,1 @@
+v124: Adicionado baú normal no interior de J. Pippin’s Potions ao painel existente, com identificador individual v124.hogsmeade.pippin.inside.chest. Mantidos os identificadores das páginas e o progresso das quatro casas. Cache v124.
