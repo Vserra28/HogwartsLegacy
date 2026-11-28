@@ -263,6 +263,17 @@ function missionChecklistFor(q,ci,qi,body){
 
  body.appendChild(panel);
  }
+ // v99: duas páginas voadoras distintas do Salão Central, com localizações verificadas.
+ // Colocadas após a aprendizagem de Accio, num desvio do Salão Central, sem bloquear a missão.
+ if(q[0]==='Professor Ronen’s Assignment'){
+  const area99=document.createElement('details');area99.className='area78';
+  const heading99=document.createElement('summary');heading99.textContent='🪽 Salão Central — 2 páginas voadoras (desvio opcional)';
+  area99.append(heading99);
+  area99.append(guideCheck('v99.central.flying.courtyard','Página voadora — lado sudoeste do Salão Central, junto à porta para o Pátio da Transfiguração. Usa Accio na página que circula perto da estátua de Gregory.'));
+  area99.append(guideCheck('v99.central.flying.fountain','Página voadora — zona central/nordeste do Salão Central, acima da fonte e das galerias. Olha para cima e usa Accio.'));
+  const note99=document.createElement('p');note99.className='guide-note';note99.textContent='Desvio opcional, não faz parte dos objetivos de Ronen. Estas duas páginas são distintas das páginas obrigatórias da tarefa de Ronen. As restantes páginas voadoras do castelo ainda exigem revisão individual de localização e momento de acesso.';area99.append(note99);
+  body.append(area99);
+ }
  const pages=storyPagePlan[q[0]]||{};
  if(q[0]==='Welcome to Hogsmeade'){
  const panel=document.createElement('section');panel.className='mission-collection-panel';const h=document.createElement('h4');h.textContent='🦋 Espelhos de mariposas — 5 páginas opcionais';panel.appendChild(h);const p=document.createElement('p');p.textContent='Durante a exploração livre, usa Lumos diante do espelho, encontra a mariposa, aproxima-te com Lumos ativo, regressa ao espelho e desativa o feitiço. Recolhe a página.';panel.appendChild(p);miniLists[1].items.slice(15,20).forEach((label,i)=>panel.appendChild(guideCheck('v18.minipuzzle.1.'+(15+i),label)));body.appendChild(panel);
