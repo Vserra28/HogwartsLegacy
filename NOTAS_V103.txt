@@ -1,0 +1,1 @@
+v103: escolha Sebastian/Natty movida para Weasley After Class; Welcome to Hogsmeade mostra apenas acompanhante escolhido. Retirada lista indiscriminada de cinco espelhos dessa missão. IDs e progresso anteriores mantidos. Auditoria individual de Revelio, baús, mariposas e Levioso dos dois percursos continua pendente; não afirmar que está concluída. Cache v103.

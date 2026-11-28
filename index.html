@@ -250,11 +250,26 @@ function companionPanel101(body){
    : 'Percurso Sebastian: encontra Sebastian Sallow junto à entrada principal de Hogwarts. Antes de saíres, usa Revelio na zona de passagem e Accio nas páginas voadoras que encontrares. Segue depois com Sebastian até Hogsmeade.';
  }
  select.onchange=()=>{try{localStorage.setItem(companionKey101(),select.value)}catch(_){}update();};update();
- const caveat=document.createElement('p');caveat.textContent='As páginas Revelio exatas junto a cada ponto de encontro ainda não foram individualmente verificadas. Não são criadas caixas fictícias nem se duplicam páginas existentes.';panel.appendChild(caveat);
+ const caveat=document.createElement('p');caveat.textContent='Esta escolha será utilizada na missão «Bem-vindo a Hogsmeade». As recolhas específicas de cada percurso ainda estão em verificação; não serão inventadas localizações.';panel.appendChild(caveat);
+ body.appendChild(panel);
+}
+// v103: a escolha é feita na conversa com Weasley; aqui apresenta-se apenas o percurso selecionado.
+function companionRoute103(body){
+ const panel=document.createElement('section');panel.className='mission-collection-panel';
+ const heading=document.createElement('h4');heading.textContent='🧭 Percurso escolhido na missão «Weasley depois da aula»';panel.appendChild(heading);
+ const choice=document.createElement('p');choice.className='guide-note';
+ const natty=companion101()==='natty';
+ choice.textContent=natty
+  ? 'Acompanhante: Natty. Encontra-a no Pátio da Transfiguração e segue com ela até Hogsmeade.'
+  : 'Acompanhante: Sebastian. Encontra-o junto à entrada principal de Hogwarts e segue com ele até Hogsmeade.';
+ panel.appendChild(choice);
+ const info=document.createElement('p');info.textContent='As recolhas já assinaladas continuam marcadas nas listas existentes. Não foram acrescentadas páginas Revelio, baús, espelhos ou estátuas sem confirmação da sua localização exata e da passagem natural neste percurso.';panel.appendChild(info);
+ const hint=document.createElement('p');hint.textContent='Para mudar o acompanhante, regressa à missão «Weasley depois da aula».';panel.appendChild(hint);
  body.appendChild(panel);
 }
 function missionChecklistFor(q,ci,qi,body){
- if(q[0]==='Welcome to Hogsmeade')companionPanel101(body);
+ if(q[0]==='Weasley After Class')companionPanel101(body);
+ if(q[0]==='Welcome to Hogsmeade')companionRoute103(body);
  const ref=document.createElement('a');ref.href='https://www.powerpyx.com/hogwarts-legacy-walkthrough-all-quests/';ref.target='_blank';ref.rel='noopener';ref.textContent='Guia de referência das missões (localizações ainda em revisão)';body.appendChild(ref);
 
  if(q[0]==='The Caretaker’s Lunar Lament'){arithPanel90(body,'faculty');arithPanel90(body,'transfiguration');}
@@ -298,9 +313,6 @@ function missionChecklistFor(q,ci,qi,body){
   body.append(area99);
  }
  const pages=storyPagePlan[q[0]]||{};
- if(q[0]==='Welcome to Hogsmeade'){
- const panel=document.createElement('section');panel.className='mission-collection-panel';const h=document.createElement('h4');h.textContent='🦋 Espelhos de mariposas — 5 páginas opcionais';panel.appendChild(h);const p=document.createElement('p');p.textContent='Durante a exploração livre, usa Lumos diante do espelho, encontra a mariposa, aproxima-te com Lumos ativo, regressa ao espelho e desativa o feitiço. Recolhe a página.';panel.appendChild(p);miniLists[1].items.slice(15,20).forEach((label,i)=>panel.appendChild(guideCheck('v18.minipuzzle.1.'+(15+i),label)));body.appendChild(panel);
- }
  const pagePanel=document.createElement('section');pagePanel.className='mission-collection-panel';
  const ph=document.createElement('h4');ph.textContent='📜 Páginas do Guia de Campo';pagePanel.appendChild(ph);
  for(const [kind,title] of [['required','Obrigatórias'],['optional','Opcionais — desvio sugerido']]){
