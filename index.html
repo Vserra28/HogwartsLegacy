@@ -364,6 +364,18 @@ function missionChecklistFor(q,ci,qi,body){
     if(!groups114.has(area116))groups114.set(area116,[]);
     if(!groups114.get(area116).some(([oldId])=>oldId===id116))groups114.get(area116).push([id116,description116]);
   }
+  // v123: dois baús reportados pela jogadora na Dogweed and Deathcap.
+  // O tipo (normal/olho) não foi confirmado: não presumir acesso imediato.
+  const dogweed123='🌿 Dogweed and Deathcap';
+  if(!groups114.has(dogweed123))groups114.set(dogweed123,[]);
+  const dogweedItems123=groups114.get(dogweed123);
+  const dogweedNew123=[
+    ['v123.hogsmeade.dogweed.outside.chest','Baú — exterior da Dogweed and Deathcap. Tipo por confirmar: se tiver um olho, regressa depois de aprender Desilusão.'],
+    ['v123.hogsmeade.dogweed.inside.chest','Baú — interior da Dogweed and Deathcap. Tipo por confirmar: se tiver um olho, regressa depois de aprender Desilusão.']
+  ];
+  for(const entry123 of dogweedNew123){
+    if(!dogweedItems123.some(([id])=>id===entry123[0]))dogweedItems123.push(entry123);
+  }
   // v117: agrupar as recolhas do Moinho de Água sem duplicar os IDs anteriores.
   const mill117='⚙️ Moinho de Água';
   const millItems117=[];
@@ -419,6 +431,28 @@ function missionChecklistFor(q,ci,qi,body){
     ['v120.hogsmeade.gladrags.counter.coinbag','Saco de moedas — dentro da Gladrags, atrás do balcão.'],
     ['v120.hogsmeade.gladrags.adjacent.shop.chest','Baú normal — dentro da Scrivenshaft, loja ao lado da Gladrags.']
   );
+  // v122: The Old Fool — agrupar as recolhas sem duplicar IDs já existentes.
+  const oldFool122='🏚️ The Old Fool';
+  const oldFoolItems122=[];
+  const oldFoolExisting122=new Set(['v13.revelio.29','v18.minipuzzle.1.19']);
+  for(const [area122,entries122] of groups114){
+    const keep122=[];
+    for(const entry122 of entries122){
+      if(oldFoolExisting122.has(entry122[0]))oldFoolItems122.push(entry122);
+      else keep122.push(entry122);
+    }
+    groups114.set(area122,keep122);
+  }
+  // O espelho no interior necessita de Alohomora; não o apresentar na primeira visita.
+  const deferredOldFool122=oldFoolItems122.filter(([id])=>id==='v18.minipuzzle.1.19');
+  const firstVisitOldFool122=oldFoolItems122.filter(([id])=>id!=='v18.minipuzzle.1.19');
+  firstVisitOldFool122.push(
+    ['v122.hogsmeade.oldfool.chest','Baú — The Old Fool, posição exata por confirmar. Verifica se é baú normal ou de olho; se for de olho, regressa depois de aprender Desilusão.'],
+    ['v122.hogsmeade.oldfool.coinbag','Saco de moedas — The Old Fool, posição exata por confirmar.']
+  );
+  groups114.set(oldFool122,firstVisitOldFool122);
+  // Guardar a entrada adiada para ser apresentada só após aprender Alohomora.
+  // O mesmo ID é reutilizado na missão em que se aprende Alohomora.
   const singles114=[];
   for(const [name,items] of groups114){
     if(name==='📍 Hogsmeade — Outras recolhas'||items.length===1){singles114.push(...items);continue;}
@@ -433,6 +467,12 @@ function missionChecklistFor(q,ci,qi,body){
     singles114.forEach(([id,label])=>other.appendChild(guideCheck(id,label)));
     body.appendChild(other);
   }
+ }
+ if(q[0]==='The Caretaker\'s Lunar Lament'||q[0]==='The Caretaker’s Lunar Lament'){
+   const oldFoolLater122=document.createElement('details');oldFoolLater122.className='area78';
+   const oldFoolLaterTitle122=document.createElement('summary');oldFoolLaterTitle122.textContent='🏚️ The Old Fool — regresso após aprender Alohomora: 1 recolha';oldFoolLater122.appendChild(oldFoolLaterTitle122);
+   oldFoolLater122.appendChild(guideCheck('v18.minipuzzle.1.19','Espelho de mariposa — no interior da casa abandonada The Old Fool, em Hogsmeade. Abre a porta com Alohomora nível 1; usa Lumos no espelho e encontra a mariposa numa caixa junto à árvore, atrás da casa. Regressa com Lumos.'));
+   body.appendChild(oldFoolLater122);
  }
  const ref=document.createElement('a');ref.href='https://www.powerpyx.com/hogwarts-legacy-walkthrough-all-quests/';ref.target='_blank';ref.rel='noopener';ref.textContent='Guia de referência das missões (localizações ainda em revisão)';body.appendChild(ref);
 

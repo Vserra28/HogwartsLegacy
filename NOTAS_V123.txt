@@ -1,0 +1,5 @@
+v123 — Dogweed and Deathcap
+- Baú no exterior e baú no interior, ambos reportados pela jogadora.
+- Inseridos no painel existente, com identificadores individuais.
+- Tipo de baú por confirmar (normal ou de olho). Se forem de olho, requerem Desilusão.
+- Mantidos todos os identificadores existentes e cache atualizada.
