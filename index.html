@@ -320,6 +320,43 @@ function missionChecklistFor(q,ci,qi,body){
    ['v13.flyingpages.2','Página voadora — campo atrás da loja. Usa Accio; faz apenas se passares por essa zona.']
   ].forEach(item=>tomes112.appendChild(guideCheck(item[0],item[1])));
   body.appendChild(tomes112);
+  // v114: reagrupar as restantes páginas por local, sem alterar os IDs v13.
+  // Reutiliza a lista existente; as entradas de Tomes and Scrolls já estão no painel acima.
+  const allHogs114=(storyPagePlan['Welcome to Hogsmeade']?.optional||[]).filter(([id])=>
+    !['v13.revelio.1','v13.flyingpages.0','v13.flyingpages.1','v13.flyingpages.2'].includes(id));
+  const groupFor114=(id,label)=>{
+    const t=label.toLowerCase();
+    if(/magic neep|horta comunitária|carrinho da magic/i.test(t))return '🌱 The Magic Neep e horta';
+    if(/pippin|loja de poções/i.test(t))return '🧪 J. Pippin’s Potions';
+    if(/três vassouras|estalagem três/i.test(t))return '🍺 Três Vassouras';
+    if(/zonko/i.test(t))return '🎭 Zonko';
+    if(/gladrags|scrivenshaft/i.test(t))return '👗 Gladrags e lojas vizinhas';
+    if(/honeydukes/i.test(t))return '🍬 Honeydukes';
+    if(/ceridwen|caldeirões/i.test(t))return '🫖 Caldeirões de Ceridwen';
+    if(/dogweed and deathcap/i.test(t))return '🌿 Dogweed and Deathcap';
+    if(/steepley/i.test(t))return '☕ Steepley and Sons';
+    if(/ollivander/i.test(t))return '🪄 Ollivanders';
+    return '📍 Hogsmeade — Outras recolhas';
+  };
+  const groups114=new Map();
+  allHogs114.forEach(item=>{const key=groupFor114(...item);if(!groups114.has(key))groups114.set(key,[]);groups114.get(key).push(item)});
+  // Baú confirmado pela jogadora à entrada de Ollivanders: mesmo painel que a página Revelio da fachada.
+  const oll114='🪄 Ollivanders';if(!groups114.has(oll114))groups114.set(oll114,[]);
+  groups114.get(oll114).push(['v114.hogsmeade.ollivanders.entrance.chest','Baú normal — interior da loja Ollivanders, logo à entrada. Abre-o durante a visita para obteres a varinha.']);
+  const singles114=[];
+  for(const [name,items] of groups114){
+    if(name==='📍 Hogsmeade — Outras recolhas'||items.length===1){singles114.push(...items);continue;}
+    const area=document.createElement('details');area.className='area78';
+    const heading=document.createElement('summary');heading.textContent=name+': '+items.length+' recolhas';area.appendChild(heading);
+    items.forEach(([id,label])=>area.appendChild(guideCheck(id,label)));
+    body.appendChild(area);
+  }
+  if(singles114.length){
+    const other=document.createElement('details');other.className='area78';
+    const title=document.createElement('summary');title.textContent='📍 Hogsmeade — Outras recolhas: '+singles114.length;other.appendChild(title);
+    singles114.forEach(([id,label])=>other.appendChild(guideCheck(id,label)));
+    body.appendChild(other);
+  }
  }
  const ref=document.createElement('a');ref.href='https://www.powerpyx.com/hogwarts-legacy-walkthrough-all-quests/';ref.target='_blank';ref.rel='noopener';ref.textContent='Guia de referência das missões (localizações ainda em revisão)';body.appendChild(ref);
 
@@ -380,14 +417,14 @@ function missionChecklistFor(q,ci,qi,body){
   const note99=document.createElement('p');note99.className='guide-note';note99.textContent='Desvio opcional, não faz parte dos objetivos de Ronen. Estas duas páginas são distintas das páginas obrigatórias da tarefa de Ronen. As restantes páginas voadoras do castelo ainda exigem revisão individual de localização e momento de acesso.';area99.append(note99);
   body.append(area99);
  }
- const pages=storyPagePlan[q[0]]||{};
+ const pages=q[0]==='Welcome to Hogsmeade'?{}:(storyPagePlan[q[0]]||{});
  const pagePanel=document.createElement('section');pagePanel.className='mission-collection-panel';
  const ph=document.createElement('h4');ph.textContent='📜 Páginas do Guia de Campo';pagePanel.appendChild(ph);
  for(const [kind,title] of [['required','Obrigatórias'],['optional','Opcionais — desvio sugerido']]){
  const entries=pages[kind]||[];const h=document.createElement('p');h.className='mission-count';h.textContent=title+': '+(entries.length?entries.length:'nenhuma identificada nesta versão');pagePanel.appendChild(h);
  entries.forEach(([id,label])=>pagePanel.appendChild(guideCheck(id,label)));
  }
- const pn=document.createElement('p');pn.className='mission-caveat';pn.textContent='Contagem das páginas identificadas, não um total exaustivo. Faz os desvios após a missão/aula se o percurso estiver bloqueado. As páginas com identificador do catálogo partilham o progresso com o Guia 100%.';pagePanel.appendChild(pn);body.appendChild(pagePanel);
+ const pn=document.createElement('p');pn.className='mission-caveat';pn.textContent='Contagem das páginas identificadas, não um total exaustivo. Faz os desvios após a missão/aula se o percurso estiver bloqueado. As páginas com identificador do catálogo partilham o progresso com o Guia 100%.';pagePanel.appendChild(pn);if(q[0]!=='Welcome to Hogsmeade')body.appendChild(pagePanel);
 
  const data=missionDetails[q[0]]||null;
  const panel=document.createElement('section');panel.className='mission-collection-panel';
