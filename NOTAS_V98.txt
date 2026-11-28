@@ -1,0 +1,1 @@
+v98: retiradas portas de Aritmância de Ravenclaw e Sala dos Troféus da missão Montes de Gobstones. Mantidas no Guia 100% > Aritmância, após a página de instruções, com os mesmos IDs de progresso. Não são apresentadas como tarefas da missão. Cache v98. Teste Android pendente.
