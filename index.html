@@ -364,6 +364,22 @@ function missionChecklistFor(q,ci,qi,body){
     if(!groups114.has(area116))groups114.set(area116,[]);
     if(!groups114.get(area116).some(([oldId])=>oldId===id116))groups114.get(area116).push([id116,description116]);
   }
+  // v117: agrupar as recolhas do Moinho de Água sem duplicar os IDs anteriores.
+  const mill117='⚙️ Moinho de Água';
+  const millItems117=[];
+  for(const [areaName117,areaItems117] of groups114){
+    const retained117=[];
+    for(const entry117 of areaItems117){
+      if(entry117[0]==='v18.minipuzzle.1.18'||entry117[0]==='v13.flyingpages.10')millItems117.push(entry117);
+      else retained117.push(entry117);
+    }
+    groups114.set(areaName117,retained117);
+  }
+  millItems117.push(
+    ['v117.hogsmeade.watermill.chest.1','Baú normal 1 — Moinho de Água. Localização exata no interior/exterior por confirmar.'],
+    ['v117.hogsmeade.watermill.chest.2','Baú normal 2 — Moinho de Água. Localização exata no interior/exterior por confirmar.']
+  );
+  groups114.set(mill117,millItems117);
   const singles114=[];
   for(const [name,items] of groups114){
     if(name==='📍 Hogsmeade — Outras recolhas'||items.length===1){singles114.push(...items);continue;}
