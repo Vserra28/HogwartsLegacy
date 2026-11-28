@@ -1,0 +1,1 @@
+v115: três recolhas confirmadas pela jogadora adicionadas ao painel EXISTENTE Steepley and Sons, com IDs individuais: saco atrás do balcão, saco exterior e baú no cimo das escadas. Preservados os IDs e dados das versões anteriores; cache v115. Não foi realizada auditoria exaustiva de Hogsmeade.

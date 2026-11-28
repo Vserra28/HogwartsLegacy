@@ -340,6 +340,14 @@ function missionChecklistFor(q,ci,qi,body){
   };
   const groups114=new Map();
   allHogs114.forEach(item=>{const key=groupFor114(...item);if(!groups114.has(key))groups114.set(key,[]);groups114.get(key).push(item)});
+  // v115: manter as três novas recolhas no painel Steepley and Sons já existente.
+  const steepley115='☕ Steepley and Sons';
+  if(!groups114.has(steepley115))groups114.set(steepley115,[]);
+  groups114.get(steepley115).push(
+    ['v115.hogsmeade.steepley.bag.counter','Saco de moedas — Steepley and Sons, interior: atrás do balcão. Recolhe-o ao visitar a loja.'],
+    ['v115.hogsmeade.steepley.bag.outside','Saco de moedas — Steepley and Sons, exterior: procura junto à loja.'],
+    ['v115.hogsmeade.steepley.chest.upstairs','Baú normal — Steepley and Sons: sobe as escadas até ao piso superior e abre o baú.']
+  );
   // Baú confirmado pela jogadora à entrada de Ollivanders: mesmo painel que a página Revelio da fachada.
   const oll114='🪄 Ollivanders';if(!groups114.has(oll114))groups114.set(oll114,[]);
   groups114.get(oll114).push(['v114.hogsmeade.ollivanders.entrance.chest','Baú normal — interior da loja Ollivanders, logo à entrada. Abre-o durante a visita para obteres a varinha.']);
