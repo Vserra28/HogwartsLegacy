@@ -1,0 +1,1 @@
+v100: missões opcionais/relacionamentos/tarefas mostradas em painel independente, FORA da missão principal; a sua conclusão deixa de bloquear o check da missão principal. Os identificadores de progresso anteriores foram preservados. A ordem de desbloqueio é a existente e não constitui auditoria integral das missões secundárias. Cache v100. Teste Android pendente.
