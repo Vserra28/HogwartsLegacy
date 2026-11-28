@@ -306,17 +306,32 @@ function missionChecklistFor(q,ci,qi,body){
  if(q[0]==='Weasley After Class')companionPanel101(body);
  if(q[0]==='Welcome to Hogsmeade'){
   companionRoute103(body);
-  // v111: baú normal confirmado pela jogadora, distinto da página voadora no mesmo local.
-  const tomes111=document.createElement('details');tomes111.className='area78';
-  const heading111=document.createElement('summary');heading111.textContent='📦 Hogsmeade — Tomes and Scrolls: baú exterior (1)';tomes111.appendChild(heading111);
-  const intro111=document.createElement('p');intro111.className='guide-note';intro111.textContent='Durante a visita a Tomes and Scrolls, verifica o exterior à esquerda da loja de livros. Esta recolha é um baú normal, não a página voadora que se encontra na mesma zona.';tomes111.appendChild(intro111);
-  tomes111.appendChild(guideCheck('v111.hogsmeade.tomes.left.normalchest','Baú normal (1) — Hogsmeade, exterior à esquerda da loja Tomes and Scrolls. Aproxima-te e abre-o. Não confundir com a página voadora que se apanha com Accio no mesmo local.'));
-  body.appendChild(tomes111);
+  // v112: um único painel por área, com os itens confirmados e os IDs já existentes.
+  const tomes112=document.createElement('details');tomes112.className='area78';
+  const title112=document.createElement('summary');title112.textContent='📚 Hogsmeade — Tomes and Scrolls: 7 recolhas acessíveis';tomes112.appendChild(title112);
+  const note112=document.createElement('p');note112.className='guide-note';note112.textContent='Recolhe estes itens quando visitares a loja. Os três baús normais foram identificados pela jogadora em locais distintos: exterior esquerdo, quarto interior e zona elevada. A página voadora perto do teto é outra recolha, separada do baú elevado. O baú de olho do quarto não entra nesta contagem: fica para depois de aprenderes Desilusão.';tomes112.appendChild(note112);
+  [
+   ['v111.hogsmeade.tomes.left.normalchest','Baú normal 1 — exterior, à esquerda da loja Tomes and Scrolls. Abre-o normalmente.'],
+   ['v112.hogsmeade.tomes.room.normalchest','Baú normal 2 — quarto interior da loja Tomes and Scrolls. Abre-o normalmente; não é o baú de olho.'],
+   ['v113.hogsmeade.tomes.upper.normalchest','Baú normal 3 — zona elevada do interior da loja, perto do teto, junto à área da página voadora. Explora a escadaria mágica para alcançar o baú; é distinto da página voadora e do baú do quarto.'],
+   ['v13.revelio.1','Página Revelio — dentro da livraria, junto à zona esquerda. Usa Revelio.'],
+   ['v13.flyingpages.0','Página voadora — interior da loja, perto do teto. Usa Accio.'],
+   ['v13.flyingpages.1','Página voadora — exterior, à esquerda da loja. Usa Accio.'],
+   ['v13.flyingpages.2','Página voadora — campo atrás da loja. Usa Accio; faz apenas se passares por essa zona.']
+  ].forEach(item=>tomes112.appendChild(guideCheck(item[0],item[1])));
+  body.appendChild(tomes112);
  }
  const ref=document.createElement('a');ref.href='https://www.powerpyx.com/hogwarts-legacy-walkthrough-all-quests/';ref.target='_blank';ref.rel='noopener';ref.textContent='Guia de referência das missões (localizações ainda em revisão)';body.appendChild(ref);
 
  // v106: recolhas exteriores adiadas para DEPOIS da viagem a Hogsmeade.
  // Os mesmos IDs da v105 preservam o progresso das caixas já assinaladas.
+ if(q[0]==='Secrets of the Restricted Section'){
+  const deferred112=document.createElement('details');deferred112.className='area78';
+  const deferredTitle112=document.createElement('summary');deferredTitle112.textContent='👁️ Hogsmeade — Tomes and Scrolls: baú de olho (regresso posterior)';deferred112.appendChild(deferredTitle112);
+  const deferredNote112=document.createElement('p');deferredNote112.className='guide-note';deferredNote112.textContent='Depois de aprenderes Desilusão nesta missão, podes regressar a Hogsmeade quando tiveres liberdade para explorar. Não é uma recolha da Secção Restrita.';deferred112.appendChild(deferredNote112);
+  deferred112.appendChild(guideCheck('v112.hogsmeade.tomes.room.eyechest','Baú de olho — quarto interior da loja Tomes and Scrolls. Usa Desilusão antes de te aproximares e abre-o quando o olho estiver fechado.'));
+  body.appendChild(deferred112);
+ }
  if(q[0]==='The Locket’s Secret'){
   const later106=document.createElement('details');later106.className='area78';
   const title106=document.createElement('summary');title106.textContent='🏰 Regresso livre a Hogwarts — 2 recolhas exteriores (opcional)';later106.appendChild(title106);

@@ -1,0 +1,1 @@
+v112: Tomes and Scrolls agrupado por area: 2 baus normais (exterior e quarto), 1 pagina Revelio e 3 voadoras, reutilizando IDs das paginas do catalogo. Bau de olho no quarto adiado ate aprender Desilusao. IDs anteriores preservados. Outras areas ainda nao reorganizadas. Teste Android pendente.

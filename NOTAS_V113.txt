@@ -1,0 +1,1 @@
+v113: Hogsmeade / Tomes and Scrolls: baú normal adicional na zona elevada perto do teto, separado da página voadora existente. Painel passa de 6 para 7 recolhas acessíveis: 3 baús normais, 1 Revelio, 3 páginas voadoras. Baú de olho continua adiado até Desilusão. IDs anteriores mantidos; novo ID v113.hogsmeade.tomes.upper.normalchest. Cache v113. Não testado em Android.
