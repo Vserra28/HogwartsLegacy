@@ -1,0 +1,1 @@
+v104: painel de recolhas antes do encontro com o acompanhante. Para Natty: fonte Revelio, estatua Levioso e pagina voadora no Patio da Transfiguracao com IDs preexistentes e progresso partilhado. Para Sebastian: trajeto indicado, recolhas individuais por verificar (sem localizacoes inventadas). Nao e uma auditoria completa. Cache v104.

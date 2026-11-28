@@ -263,7 +263,19 @@ function companionRoute103(body){
   ? 'Acompanhante: Natty. Encontra-a no Pátio da Transfiguração e segue com ela até Hogsmeade.'
   : 'Acompanhante: Sebastian. Encontra-o junto à entrada principal de Hogwarts e segue com ele até Hogsmeade.';
  panel.appendChild(choice);
- const info=document.createElement('p');info.textContent='As recolhas já assinaladas continuam marcadas nas listas existentes. Não foram acrescentadas páginas Revelio, baús, espelhos ou estátuas sem confirmação da sua localização exata e da passagem natural neste percurso.';panel.appendChild(info);
+ // v104: bloco ANTES de partir, condicionado pela escolha na missão de Weasley.
+ const before=document.createElement('details');before.className='area78';before.open=true;
+ const summary=document.createElement('summary');summary.textContent='🏰 Antes de encontrares '+(natty?'Natty':'Sebastian')+' — recolhas por concluir';before.appendChild(summary);
+ const intro=document.createElement('p');intro.className='guide-note';intro.textContent='Só faz estas recolhas se estiverem no teu trajeto atual. As caixas reutilizam os identificadores originais e ficam sincronizadas com o Guia 100%.';before.appendChild(intro);
+ if(natty){
+  before.appendChild(guideCheck('v13.revelio.69','Revelio — Fonte com dragão, Pátio da Transfiguração. Usa Revelio junto à fonte, se ainda não recolheste esta página.'));
+  before.appendChild(guideCheck('v13.flyingpages.26','Estátua Levioso — Arco sudeste do Pátio da Transfiguração, estátua à esquerda. Usa Levioso para obter a página, se ainda estiver por fazer.'));
+  before.appendChild(guideCheck('v13.flyingpages.20','Página voadora — Pátio da Transfiguração. Usa Accio apenas se não a recolheste durante a tarefa de Ronen.'));
+ }else{
+  const note=document.createElement('p');note.textContent='Percurso Sebastian: segue até à entrada principal. A lista individual de Revelio, baús, estátuas e mariposas neste trajeto ainda não está validada; não foram adicionadas caixas com localizações presumidas.';before.appendChild(note);
+ }
+ const outstanding=document.createElement('p');outstanding.className='guide-note';outstanding.textContent='Por confirmar neste percurso: baús normais, espelhos de mariposas e outras páginas Revelio. Baús de olho só depois de aprender Desilusão.';before.appendChild(outstanding);
+ panel.appendChild(before);
  const hint=document.createElement('p');hint.textContent='Para mudar o acompanhante, regressa à missão «Weasley depois da aula».';panel.appendChild(hint);
  body.appendChild(panel);
 }
