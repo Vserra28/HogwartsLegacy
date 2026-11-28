@@ -1,0 +1,1 @@
+v106: removidas as duas recolhas exteriores do percurso anterior a Sebastian; disponibilizadas como desvio opcional apenas depois de Bem-vindo a Hogsmeade, na etapa seguinte O Segredo do Medalhão. IDs v105 preservados. Sem alterações aos restantes colecionáveis. Cache v106. Teste no Android pendente.

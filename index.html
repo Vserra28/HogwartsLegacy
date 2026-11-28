@@ -272,16 +272,14 @@ function companionRoute103(body){
   before.appendChild(guideCheck('v13.flyingpages.26','Estátua Levioso — Arco sudeste do Pátio da Transfiguração, estátua à esquerda. Usa Levioso para obter a página, se ainda estiver por fazer.'));
   before.appendChild(guideCheck('v13.flyingpages.20','Página voadora — Pátio da Transfiguração. Usa Accio apenas se não a recolheste durante a tarefa de Ronen.'));
  }else{
-  const note=document.createElement('p');note.textContent='Zona de encontro de Sebastian — Átrio de Entrada e exterior imediato. Foram identificadas 5 páginas do Guia de Campo nesta zona (1 Revelio, 1 voadora, 2 estátuas Levioso, 1 espelho de mariposa). Não é uma contagem de todo o percurso desde Weasley; recolhe apenas as que estiverem no teu caminho, sem desvios desnecessários.';before.appendChild(note);
+  const note=document.createElement('p');note.textContent='Antes de encontrares Sebastian: apenas recolhas interiores acessíveis. A porta para o exterior está trancada antes da missão e não podes afastar-te do acompanhante durante o percurso. As recolhas exteriores ficam para depois de concluíres «Bem-vindo a Hogsmeade».';before.appendChild(note);
   const entries105=[
    ['v105.seb.entrance.crest','Revelio — Brasão de Hogwarts (1): no Átrio de Entrada, desce as escadas e lança Revelio diante do grande brasão da escola.'],
    ['v105.seb.entrance.flying','Página voadora — Átrio de Entrada (1): olha para cima, junto ao teto e às colunas do átrio; usa Accio.'],
-   ['v105.seb.entrance.levioso.inside','Estátua Levioso — Átrio de Entrada (1): no interior, junto à parede do lado oriental e às escadas; usa Levioso na esfera.'],
-   ['v105.seb.entrance.levioso.outside','Estátua Levioso — exterior (1): ao sair do Átrio de Entrada, procura debaixo da cobertura de pedra do lado direito; usa Levioso na esfera.'],
-   ['v105.seb.entrance.moth','Espelho de mariposa — exterior (1): o espelho está na parte inferior das escadas do pátio; encontra a mariposa junto à estátua de Kelpie, usa Lumos e leva-a ao espelho.']
+   ['v105.seb.entrance.levioso.inside','Estátua Levioso — Átrio de Entrada (1): no interior, junto à parede do lado oriental e às escadas; usa Levioso na esfera.']
   ];
   entries105.forEach(item=>before.appendChild(guideCheck(item[0],item[1])));
-  const caveat105=document.createElement('p');caveat105.className='guide-note';caveat105.textContent='Estas 5 páginas foram verificadas na zona do Átrio de Entrada, mas nem todas estão confirmadas como passagem obrigatória até Sebastian. Os identificadores novos não estão ainda ligados a eventuais entradas equivalentes do catálogo; não assinales a mesma página duas vezes. Baús normais: quantidade por confirmar. Não incluir baús de olho antes de Desilusão.';before.appendChild(caveat105);
+  const caveat105=document.createElement('p');caveat105.className='guide-note';caveat105.textContent='Estas 3 páginas interiores estão identificadas na zona do Átrio de Entrada; confirma no jogo se estão no teu percurso direto. Os identificadores novos não estão ainda ligados a eventuais entradas equivalentes do catálogo; não assinales a mesma página duas vezes. Baús normais: quantidade por confirmar. Não incluir baús de olho antes de Desilusão.';before.appendChild(caveat105);
  }
  const outstanding=document.createElement('p');outstanding.className='guide-note';outstanding.textContent=natty?'Por confirmar neste percurso: baús normais, espelhos de mariposas e outras páginas Revelio. Baús de olho só depois de aprender Desilusão.':'Por confirmar: baús normais e restantes recolhas ao longo do percurso completo desde Weasley. Não há contagem fiável de baús. Baús de olho só depois de aprender Desilusão.';before.appendChild(outstanding);
  panel.appendChild(before);
@@ -293,6 +291,16 @@ function missionChecklistFor(q,ci,qi,body){
  if(q[0]==='Welcome to Hogsmeade')companionRoute103(body);
  const ref=document.createElement('a');ref.href='https://www.powerpyx.com/hogwarts-legacy-walkthrough-all-quests/';ref.target='_blank';ref.rel='noopener';ref.textContent='Guia de referência das missões (localizações ainda em revisão)';body.appendChild(ref);
 
+ // v106: recolhas exteriores adiadas para DEPOIS da viagem a Hogsmeade.
+ // Os mesmos IDs da v105 preservam o progresso das caixas já assinaladas.
+ if(q[0]==='The Locket’s Secret'){
+  const later106=document.createElement('details');later106.className='area78';
+  const title106=document.createElement('summary');title106.textContent='🏰 Regresso livre a Hogwarts — 2 recolhas exteriores (opcional)';later106.appendChild(title106);
+  const desc106=document.createElement('p');desc106.className='guide-note';desc106.textContent='Só depois de terminares «Bem-vindo a Hogsmeade»: regressa ao exterior da entrada principal de Hogwarts quando puderes explorar livremente. Não são objetivos de «O Segredo do Medalhão» e não exigem desvio durante a missão.';later106.appendChild(desc106);
+  later106.appendChild(guideCheck('v105.seb.entrance.levioso.outside','Estátua Levioso — exterior da entrada principal: sob a cobertura de pedra do lado direito ao sair. Usa Levioso na esfera.'));
+  later106.appendChild(guideCheck('v105.seb.entrance.moth','Espelho de mariposa — exterior da entrada principal: espelho na parte inferior das escadas do pátio; mariposa junto à estátua de Kelpie. Usa Lumos e regressa ao espelho.'));
+  body.appendChild(later106);
+ }
  if(q[0]==='The Caretaker’s Lunar Lament'){arithPanel90(body,'faculty');arithPanel90(body,'transfiguration');}
  if(q[0]==='The Helm of Urtkot'){arithPanel90(body,'great');arithPanel90(body,'bell');arithPanel90(body,'grand');}
  const stepBox=document.createElement("section");stepBox.className="mission-collection-panel";const stepTitle=document.createElement("h4");stepTitle.textContent="📖 Objetivos passo a passo";stepBox.appendChild(stepTitle);(steps44[q[0]]||[]).forEach((label,i)=>{if(!(skipSteps47[q[0]]||[]).includes(i))stepBox.appendChild(guideCheck("v44.steps."+ci+"."+qi+"."+i,label))});body.appendChild(stepBox);
