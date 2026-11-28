@@ -1,0 +1,1 @@
+v120: Gladrags e lojas vizinhas — saco atrás do balcão da Gladrags e baú normal na loja ao lado. Novos IDs; itens anteriores preservados. Cache v120.

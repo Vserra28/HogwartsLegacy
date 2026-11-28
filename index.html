@@ -399,6 +399,26 @@ function missionChecklistFor(q,ci,qi,body){
     ['v118.hogsmeade.hogshead.rear.chest','Baú normal 3 — no interior da Cabeça de Javali, na parte de trás da loja.']
   );
   groups114.set(hogsHead118,hogsHeadItems118);
+  // v119: reunir a página Revelio já existente e o novo saco no painel dos Correios.
+  const post119='📮 Correios de Hogsmeade';
+  const postItems119=[];
+  for(const [area119,entries119] of groups114){
+    const keep119=[];
+    for(const entry119 of entries119){
+      if(entry119[0]==='v13.revelio.23')postItems119.push(entry119);
+      else keep119.push(entry119);
+    }
+    groups114.set(area119,keep119);
+  }
+  postItems119.push(['v119.hogsmeade.postoffice.inside.coinbag','Saco de moedas — no interior dos Correios de Hogsmeade, edifício com corujas à entrada.']);
+  groups114.set(post119,postItems119);
+  // v120: juntar duas recolhas confirmadas ao painel Gladrags e lojas vizinhas.
+  const gladrags120='👗 Gladrags e lojas vizinhas';
+  if(!groups114.has(gladrags120))groups114.set(gladrags120,[]);
+  groups114.get(gladrags120).push(
+    ['v120.hogsmeade.gladrags.counter.coinbag','Saco de moedas — dentro da Gladrags, atrás do balcão.'],
+    ['v120.hogsmeade.gladrags.adjacent.shop.chest','Baú normal — dentro da Scrivenshaft, loja ao lado da Gladrags.']
+  );
   const singles114=[];
   for(const [name,items] of groups114){
     if(name==='📍 Hogsmeade — Outras recolhas'||items.length===1){singles114.push(...items);continue;}

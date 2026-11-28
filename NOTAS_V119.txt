@@ -1,0 +1,4 @@
+v119 — Correios de Hogsmeade
+- Painel dedicado com 2 recolhas: página Revelio existente (ID preservado v13.revelio.23) e novo saco de moedas no interior.
+- Restantes itens e identificadores mantidos a partir da v118.
+- Cache atualizada para v119.

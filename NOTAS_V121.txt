@@ -1,0 +1,1 @@
+V121 — Scrivenshaft: identificado o baú normal no interior da loja no painel Gladrags e lojas vizinhas. Mantido o ID v120.hogsmeade.gladrags.adjacent.shop.chest para evitar duplicação com o baú da loja ao lado e preservar o progresso. Página Revelio v13.revelio.20 preservada. Cache v121.
