@@ -1,0 +1,7 @@
+v131 — Organização pós-missão
+- Os painéis de missões secundárias incluídos no corpo da missão principal passam para uma secção irmã após a missão.
+- Mantidos os nós e identificadores de progresso das checklists transferidas.
+- Adicionadas três recolhas da Biblioteca no momento da missão de Cressida, após a Aula de Encantamentos.
+- Cinco livros de Cressida permanecem objetivos da missão, não páginas do Guia de Campo.
+- Mantidas as quatro casas e os dados locais existentes; cache v131.
+- Teste de sintaxe e integridade ZIP; não houve teste Android.
