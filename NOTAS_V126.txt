@@ -1,0 +1,1 @@
+v126: Removido desvio redundante de falar com os três colegas em Welcome to Hogwarts (Hufflepuff); mantidas caixas individuais Colegas da casa e IDs anteriores. Removido aviso repetitivo sobre independência da conclusão da missão, sem alterar a lógica. Cache v126.

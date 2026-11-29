@@ -557,11 +557,11 @@ function missionChecklistFor(q,ci,qi,body){
  const list=document.createElement('div');list.className='mission-locations';
  const entries=data?.items||[];
  entries.forEach((label,i)=>{if((skipItems47[q[0]]||[]).includes(i))return;if(q[0]==='Welcome to Hogsmeade'&&i===2)return;if((q[0]==='Welcome to Hogwarts'&&i===0)||(q[0]==='Professor Ronen’s Assignment'&&i<2))return;list.appendChild(guideCheck('v20.mission.'+ci+'.'+qi+'.item.'+i,label));});
- (data?.extras||[]).forEach((label,i)=>{if((skipExtras47[q[0]]||[]).includes(i))return;if(q[0]==='Welcome to Hogsmeade'&&i===0)return;if(q[0]==='Welcome to Hogwarts'&&i===1)return;list.appendChild(guideCheck('v20.mission.'+ci+'.'+qi+'.extra.'+i,'Desvio / requisito: '+label));});
+ (data?.extras||[]).forEach((label,i)=>{if((skipExtras47[q[0]]||[]).includes(i))return;if(q[0]==='Welcome to Hogsmeade'&&i===0)return;if(q[0]==='Welcome to Hogwarts'&&(i===0||i===1))return;list.appendChild(guideCheck('v20.mission.'+ci+'.'+qi+'.extra.'+i,'Desvio / requisito: '+label));});
  if(!data){const pending=document.createElement('p');pending.className='mission-caveat';pending.textContent='As localizações individuais de baús, páginas e desvios desta missão ainda não estão validadas nesta versão. Não foram criadas caixas genéricas para não dar a impressão de que uma recolha específica foi identificada.';list.appendChild(pending);}
  if(q[0]==='Defence Against the Dark Arts Class'){const later=document.createElement('p');later.textContent='🔒 Para revisitar: armário do Boggart e baú de coleção — entra na torre pelo Pátio de Transfiguração, porta entre as gárgulas à direita da escadaria (Alohomora II). Cela da Torre Negra — gabinete de Ronen, porta de nível I, escada em espiral e terraço, porta de nível II. Braseiro elevado — a este da Chama da sala de Fig (Confringo + Accio).';list.appendChild(later);}
  panel.appendChild(list);
- const note=document.createElement('p');note.className='mission-caveat';note.textContent='A conclusão da missão é independente das recolhas. Só assinala os baús, páginas e desvios depois de os encontrares; marcar a missão não os marca automaticamente.';panel.appendChild(note);
+
  body.appendChild(panel);
 }
 
