@@ -1,0 +1,1 @@
+v129 — Corrigida a pesquisa na navegação regional das Chamas de Flu. Pesquisar por Flu ou pelo nome da região deixa visíveis os respetivos marcadores. Mensagem quando os filtros não apresentam resultados. IDs e dados anteriores preservados.

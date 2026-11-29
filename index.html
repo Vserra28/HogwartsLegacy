@@ -525,7 +525,8 @@ function missionChecklistFor(q,ci,qi,body){
  panel.appendChild(guideCheck('side.13','Varinhas Cruzadas — Ronda 1: vence o duelo e termina a conversa com Lucan.'));
  const rh=document.createElement('h4');rh.textContent='📍 Recolhas no percurso de Varinhas Cruzadas';panel.appendChild(rh);
  for(const [id,label] of [["v73.clock.statue", "Estátua de Levioso — na zona dos duelos, a sudoeste da Chama de Flu do Pátio da Torre do Relógio, junto aos objetos amontoados. Lança Levioso na esfera."], ["v73.clock.flying", "Página voadora — olha para cima na sala dos duelos, junto ao mecanismo do relógio. Usa Accio."], ["v73.clock.bathchest", "Baú normal — no interior da casa de banho seguinte à das casas de banho assombradas; usa Revelio."]])panel.appendChild(guideCheck(id,label));
- panel.appendChild(guideCheck('v74.clock.normal.1','Baú normal — interior da sala dos duelos de Lucan, Pátio da Torre do Relógio. Usa Revelio para o localizar.'));
+ panel.appendChild(guideCheck('v74.clock.normal.1','Baú normal 1 — sala dos duelos de Lucan, na zona de arrumos atrás das grades abertas, junto aos objetos cobertos por panos. Acessível nesta visita, sem Alohomora ou Glacius.'));
+ panel.appendChild(guideCheck('v130.clock.duel.smallchest','Baú normal 2 — sala dos duelos, baú pequeno decorado sobre uma caixa de madeira, junto ao barril azul e à armadura. Acessível nesta visita, sem Alohomora ou Glacius.'));
  panel.appendChild(guideCheck('v13.revelio.149','Casas de Banho Assombradas — no corredor das casas de banho, diante da última porta à esquerda. Usa Revelio junto à porta fechada; não precisas de Alohomora para recolher a página.'));
  const pending=document.createElement('p');pending.className='guide-note';pending.textContent='Cinco recolhas confirmadas nesta etapa. Não atravesses o portão interdito. A abertura da casa de banho fechada fica para depois de aprender Alohomora I. As restantes páginas da zona ficam no Guia 100% até ser confirmado o acesso. Os baús atrás das portas do pêndulo pertencem a uma etapa posterior.';panel.appendChild(pending);
 
@@ -704,7 +705,7 @@ function collapseMission78(body,ci,qi){
  const title=heading.textContent;heading.remove();
  const children=[...panel.children];
  const route=children.find(n=>n.tagName==='H4'&&n.textContent.includes('Recolhas no percurso de Varinhas Cruzadas'));
- if(route){const rows=children.filter(n=>n.matches('label.quest-check'));const duel=rows.filter(n=>/v73\.clock\.(statue|flying)|v74\.clock\.normal\.1/.test(n.dataset.progressKey||''));const bath=rows.filter(n=>/v73\.clock\.bathchest|v13\.revelio\.149/.test(n.dataset.progressKey||''));route.remove();const anchor=children.find(n=>n.classList.contains('guide-note'));for(const [name,items,k] of [['Sala dos duelos',duel,'duel'],['Corredor e casas de banho',bath,'bath']])if(items.length)panel.insertBefore(areaDetails78(name,items,prefix+i+k),anchor||null);}
+ if(route){const rows=children.filter(n=>n.matches('label.quest-check'));const duel=rows.filter(n=>/v73\.clock\.(statue|flying)|v74\.clock\.normal\.1|v130\.clock\.duel\.smallchest/.test(n.dataset.progressKey||''));const bath=rows.filter(n=>/v73\.clock\.bathchest|v13\.revelio\.149/.test(n.dataset.progressKey||''));route.remove();const anchor=children.find(n=>n.classList.contains('guide-note'));for(const [name,items,k] of [['Sala dos duelos',duel,'duel'],['Corredor e casas de banho',bath,'bath']])if(items.length)panel.insertBefore(areaDetails78(name,items,prefix+i+k),anchor||null);}
  // Group consecutive location-labelled rows without changing their order or IDs.
  const groupRows=(parent,key)=>{
   const rows=[...parent.children];let run=[],name='',serial=0;
@@ -1534,7 +1535,25 @@ function regionalPanel54(title,groups,selected,choose,note){
  const sub=document.createElement('h3');sub.textContent=selected;panel.appendChild(sub);
  const list=document.createElement('div');list.className='items';
  const q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;
- for(const x of groups.get(selected)||[]){const checked=!!state['guide:'+x.id];if(q&&!x.label.toLowerCase().includes(q)||f==='todo'&&checked||f==='done'&&!checked)continue;list.appendChild(guideCheck(x.id,x.label));}panel.appendChild(list);return panel;
+ // v129: termos de pesquisa da categoria (ex.: «Flu») não escondem
+ // os marcadores de uma região selecionada. Também aceita o nome da região.
+ const categoryTerm=title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const queryTerm=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+ const isCategoryQuery=queryTerm&&(
+   categoryTerm.includes(queryTerm)||
+   (title.includes('Chamas de Flu')&&['flu','chama','chamas','floo','viagem rapida'].includes(queryTerm))
+ );
+ const regionTerm=selected.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const isRegionQuery=queryTerm&&regionTerm.includes(queryTerm);
+ for(const x of groups.get(selected)||[]){
+   const checked=!!state['guide:'+x.id];
+   const labelTerm=x.label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+   if(queryTerm&&!isCategoryQuery&&!isRegionQuery&&!labelTerm.includes(queryTerm))continue;
+   if(f==='todo'&&checked||f==='done'&&!checked)continue;
+   list.appendChild(guideCheck(x.id,x.label));
+ }
+ if(!list.children.length){const empty=document.createElement('p');empty.className='footer';empty.textContent='Nenhuma Chama corresponde aos filtros atuais. Limpa a pesquisa ou escolhe «Todos» para ver todas as entradas.';list.appendChild(empty);}
+ panel.appendChild(list);return panel;
 }
 const demGroups54=new Map();
 demItems.forEach((x,i)=>{const id='demiguise33.'+i;if(inStory51(id))return;let region=x[0].split(' — ')[0];if(region==='Missão')region='Missão de Gladwin Moon';if(region==='Hogwarts')region='Hogwarts — '+x[0].split(' — ')[1].split(',')[0].replace(/ \(.*\)$/,'');if(!demGroups54.has(region))demGroups54.set(region,[]);demGroups54.get(region).push({id,label:x[0]+' — '+x[1]});});

@@ -1,0 +1,1 @@
+v130: Dois baús normais acessíveis na sala dos duelos de Lucan. Baú grande atrás das grades: ID v74.clock.normal.1 preservado; baú pequeno junto ao barril azul: ID v130.clock.duel.smallchest. Baús de coleção do pêndulo permanecem para visita posterior. Cache v130.
