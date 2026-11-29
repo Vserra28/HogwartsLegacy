@@ -1,0 +1,1 @@
+v132: cartões independentes de missões secundárias, relações e tarefas em todos os capítulos, intercalados após a missão principal que os disponibiliza. Reutiliza IDs existentes. Cressida usa recolhas v81 já registadas.
