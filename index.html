@@ -47,7 +47,11 @@ button{background:var(--panel2);color:var(--text);border:1px solid var(--border)
 
 .region-menu{border:1px solid var(--border);border-radius:18px;padding:14px;background:var(--panel);margin:10px 0}.region-menu h2{margin:0 0 12px}.region-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;width:100%}.region-grid button{display:flex;align-items:center;text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0;width:100%;min-height:76px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--panel2);font-size:1rem;line-height:1.35}.region-grid button:focus-visible{outline:2px solid var(--gold)}
 body.story-screen header,body.story-screen .stats,body.story-screen .toolbar,body.story-screen #nav,body.story-screen main > .footer{display:none!important}body.story-screen .layout{display:block!important}body.story-screen #content{width:100%;max-width:none;min-width:0}.story-back77{margin-bottom:12px;width:100%;text-align:left}
-.area78{margin:10px 0;border:1px solid var(--border);border-radius:12px;background:rgba(104,84,154,.10)}.area78>summary{cursor:pointer;padding:12px;color:var(--gold);font-weight:600}.area78>summary small{float:right;color:inherit;font-weight:400}.area78-inner{padding:0 12px 12px;min-width:0}.area78-inner .area78{margin:8px 0}</style>
+.area78{margin:10px 0;border:1px solid var(--border);border-radius:12px;background:rgba(104,84,154,.10)}.area78>summary{cursor:pointer;padding:12px;color:var(--gold);font-weight:600}.area78>summary small{float:right;color:inherit;font-weight:400}.area78-inner{padding:0 12px 12px;min-width:0}.area78-inner .area78{margin:8px 0}
+/* v133: secondary missions are standalone, distinct buttons in the chapter grid. */
+.chapter-side-mission133{border:1px solid #9a7bc6!important;border-left:4px solid #ad8be0!important;background:#30253f!important;color:#f2eaff!important;font-weight:600;min-width:0;white-space:normal;text-align:left;overflow-wrap:anywhere;}
+.chapter-side-mission133:hover,.chapter-side-mission133:focus-visible{background:#403051!important;}
+</style>
 </head>
 <body>
 <header>
@@ -801,8 +805,13 @@ function renderChapterJourney(){
     const done=effectiveMission91(ci,qi,q);chapterBody.appendChild(button((done?'✓ ':'')+(qi+1)+'. '+(storyTitles47[q[0]]||q[0]),()=>{storySelectedMission=qi;selectedSide132=null;}));
     const entries=chapterSideEntries132(ci,qi);
     if(entries.length){
-     const heading=document.createElement('div');heading.className='guide-note';heading.textContent='🔓 Após «'+(storyTitles47[q[0]]||q[0])+'» — missões secundárias e atividades';chapterBody.appendChild(heading);
-     entries.forEach(e=>{const done=!!state['guide:'+e.id];chapterBody.appendChild(button((done?'✓ ':'')+'↳ '+e.name+' · '+e.kind,()=>{storySelectedMission=null;selectedSide132={ci,qi,id:e.id};}));});
+     entries.forEach(e=>{
+      const done=!!state['guide:'+e.id];
+      const b=button((done?'✓ ':'')+e.name,()=>{storySelectedMission=null;selectedSide132={ci,qi,id:e.id};});
+      b.classList.add('chapter-side-mission133');
+      b.setAttribute('aria-label',e.name+' — '+e.kind);
+      chapterBody.appendChild(b);
+     });
     }
     return;
    }

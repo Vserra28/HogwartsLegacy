@@ -1,0 +1,1 @@
+v133: Removidos os cartões genéricos «Após ... — missões secundárias e atividades». Cada missão secundária aparece como um único botão distinto no capítulo, mantendo ordem, identificadores e progresso. Cache v133.
