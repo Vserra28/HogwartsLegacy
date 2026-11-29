@@ -1,0 +1,1 @@
+V135: removida duplicação das páginas do Pátio da Transfiguração na missão Montes de Gobstones; Montes de Gobstones apresentada após Tarefa do Professor Ronen; adicionada página Revelio da Estátua de Gregory à Tarefa do Professor Ronen. IDs e armazenamento existentes preservados.
