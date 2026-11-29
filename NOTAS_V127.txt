@@ -1,0 +1,1 @@
+v127: Baú junto ao quadro da pera (Hufflepuff); missão secundária Como uma Traça para um Quadro após Bem-vindo a Hogwarts; espelho da Torre de Defesa movido para o percurso de Encantamentos sem mudar ID; página voadora Accio clarificada; removido requisito duplicado de Natty e aviso repetitivo. Progresso anterior preservado.
