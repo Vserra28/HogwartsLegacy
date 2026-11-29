@@ -1,0 +1,1 @@
+v125: Repor checklist substituído por Iniciar novo jogo. Confirmação explícita, eliminação de progresso de todas as casas, escolhas, dados de histórico da aplicação e estado de sessão; reinício no prólogo. Sincronização do reinício com outras janelas via BroadcastChannel. Não elimina dados de outros projetos no mesmo domínio.
