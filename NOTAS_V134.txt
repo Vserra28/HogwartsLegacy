@@ -1,0 +1,1 @@
+v134: corrige estado da missão secundária Lenora (side.27), elimina checkbox duplicada, apresenta conclusão em vez de cadeado e separa contadores de secundárias e outras atividades. Mantém identificadores e dados guardados.

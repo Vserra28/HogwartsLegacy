@@ -788,8 +788,9 @@ function renderChapterJourney(){
   const chapterSummary=document.createElement('h3');
   let cDone=0;chapter.quests.forEach((q,qi)=>{auditMission91(ci,qi,q);if(effectiveMission91(ci,qi,q))cDone++});
   const chapterSides132=chapter.quests.flatMap((q,qi)=>chapterSideEntries132(ci,qi));
-  const sidesDone132=chapterSides132.filter(e=>state['guide:'+e.id]).length;
-  chapterSummary.textContent=chapter.chapter+' — '+cDone+'/'+chapter.quests.length+' principais'+(chapterSides132.length?' · '+sidesDone132+'/'+chapterSides132.length+' secundárias/atividades':'');chapterBox.appendChild(chapterSummary);
+  const sideDone134=e=>!!state['guide:'+(e.id==='lenora132'?'side.27':e.id)];
+  const sidesDone132=chapterSides132.filter(sideDone134).length;
+  const onlySides134=chapterSides132.filter(e=>e.kind==='Secundária');const onlyDone134=onlySides134.filter(sideDone134).length;const otherCount134=chapterSides132.length-onlySides134.length;const otherDone134=sidesDone132-onlyDone134;chapterSummary.textContent=chapter.chapter+' — '+cDone+'/'+chapter.quests.length+' principais'+(onlySides134.length?' · '+onlyDone134+'/'+onlySides134.length+' secundárias':'')+(otherCount134?' · '+otherDone134+'/'+otherCount134+' outras atividades':'');chapterBox.appendChild(chapterSummary);
   totalMissions+=chapter.quests.length;doneMissions+=cDone;
   if(storySelectedChapter===null){grid.appendChild(button(chapterSummary.textContent,()=>{storySelectedChapter=ci;storySelectedMission=null;selectedSide132=null;}));return;}
   if(storySelectedChapter!==ci)return;
@@ -806,7 +807,7 @@ function renderChapterJourney(){
     const entries=chapterSideEntries132(ci,qi);
     if(entries.length){
      entries.forEach(e=>{
-      const done=!!state['guide:'+e.id];
+      const done=sideDone134(e);
       const b=button((done?'✓ ':'')+e.name,()=>{storySelectedMission=null;selectedSide132={ci,qi,id:e.id};});
       b.classList.add('chapter-side-mission133');
       b.setAttribute('aria-label',e.name+' — '+e.kind);
@@ -819,11 +820,9 @@ function renderChapterJourney(){
     if(selectedSide132.ci!==ci||selectedSide132.qi!==qi)return;
     const item=chapterSideEntries132(ci,qi).find(e=>e.id===selectedSide132.id);if(!item)return;
     const section=document.createElement('section');section.className='quest-card';
-    const heading=document.createElement('h3');heading.textContent='🔓 '+item.name+' · '+item.kind;section.appendChild(heading);
+    const heading=document.createElement('h3');const completed=sideDone134(item);const unlocked=completed||!!state['quest:'+normTask(storyChapters[ci].quests[qi][0])]||!!state['guide:'+ci+'.'+qi];heading.textContent=(completed?'✓ ':unlocked?'':'🔒 ')+item.name+' · '+item.kind+(completed?' · Concluída':unlocked?' · Disponível':' · Disponível após a missão anterior');section.appendChild(heading);
     const detail=chapterSidePanel132(item,ci,qi);detail.open=true;section.appendChild(detail);
-    if(item.id==='lenora132'){
-     const key='guide:side.27';const mark=guideCheck('side.27','Marcar missão secundária como concluída');section.appendChild(mark);
-    }
+    // A última tarefa de Lenora (side.27) já assinala a conclusão; não duplicar a caixa.
     chapterBody.appendChild(section);return;
    }
    if(storySelectedMission!==qi)return;
