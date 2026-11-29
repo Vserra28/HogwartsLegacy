@@ -1,0 +1,1 @@
+v128: Lenora no Bem-vindo a Hogwarts (IDs originais v67/side.27); estatua Levioso gabinete Ronen na Aula de Encantamentos; Quadro de Illyius, Fonte com dragao e estatua do patio na Tarefa do Professor Ronen. Sem duplicar a checkbox v127.side.mothframe. Cache v128.
