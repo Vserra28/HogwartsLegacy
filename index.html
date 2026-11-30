@@ -325,10 +325,7 @@ function missionChecklistFor(q,ci,qi,body){
    ['v13.flyingpages.2','Página voadora — campo atrás da loja. Usa Accio; faz apenas se passares por essa zona.'],
    ['v18.minipuzzle.1.16','Espelho de mariposa — zona sudeste de Hogsmeade, a norte da Chama de Flu Sul, junto a uma casa. Usa Lumos no espelho; procura a mariposa na zona relvada entre as casas à direita e regressa ao espelho. Localização agrupada provisoriamente com os arredores de Tomes and Scrolls; confirma no mapa antes de assinalar.']
   ].forEach(item=>tomes112.appendChild(guideCheck(item[0],item[1])));
-  // v139: mover o espelho anteriormente associado à Cabeça de Javali
-  // para Tomes and Scrolls, preservando o identificador original.
-  tomes112.appendChild(guideCheck('v18.minipuzzle.1.17',
-    'Espelho de mariposa — zona de Tomes and Scrolls e arredores (anteriormente descrito como beco junto à Cabeça de Javali). Usa Lumos. Localização da mariposa por reconfirmar no jogo. Este espelho pode corresponder a outra entrada já presente neste grupo; verifica antes de marcar.'));
+  // v140: entrada duplicada removida; mantém-se o ID .16 já assinalado.
   body.appendChild(tomes112);
   // v114: reagrupar as restantes páginas por local, sem alterar os IDs v13.
   // Reutiliza a lista existente; as entradas de Tomes and Scrolls já estão no painel acima.
@@ -365,7 +362,6 @@ function missionChecklistFor(q,ci,qi,body){
   // de mini-puzzles (índices 15–19). Reutilizar os mesmos IDs para sincronizar progresso.
   const moths116=[
     ['🌿 Dogweed and Deathcap','v18.minipuzzle.1.15','Espelho de mariposa — dentro da Dogweed and Deathcap. Usa Lumos no espelho; encontra a mariposa no topo da chaminé, contornando a loja e subindo pelas rochas. Regressa com Lumos.'],
-    ['📍 Hogsmeade — Outras recolhas','v18.minipuzzle.1.17','Espelho de mariposa — beco sem saída atrás dos edifícios junto à Cabeça de Javali. A mariposa encontra-se no cais da estalagem junto à água. Usa Lumos.'],
     ['📍 Hogsmeade — Outras recolhas','v18.minipuzzle.1.18','Espelho de mariposa — dentro do Moinho de Água, junto à roda. A mariposa está num candeeiro no caminho de regresso à vila. Usa Lumos.'],
     ['📍 Hogsmeade — Outras recolhas','v18.minipuzzle.1.19','Espelho de mariposa — interior da loja abandonada The Old Fool, entre The Magic Neep e Dogweed and Deathcap. A mariposa está nas traseiras da loja. Usa Lumos.']
   ];

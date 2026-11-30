@@ -1,0 +1,1 @@
+V140 — Retirada a entrada duplicada do espelho de mariposa que aparecia em Tomes and Scrolls e em Hogsmeade — Outras recolhas. Mantida a entrada v18.minipuzzle.1.16, já marcada pela utilizadora, e removida a entrada v18.minipuzzle.1.17 dos painéis. As contagens são calculadas pelos itens efetivamente apresentados. Mantidos os restantes IDs e dados locais.
