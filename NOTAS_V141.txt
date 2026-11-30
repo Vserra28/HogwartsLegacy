@@ -1,0 +1,7 @@
+v141 — Sincronização de progresso
+- Identificadores explícitos partilhados nas recolhas da História Principal e Guia 100%.
+- Correspondência entre a checklist geral e uma recolha individual quando a descrição normalizada é exatamente igual e única.
+- Conserva os IDs anteriores e propaga o visto/desmarcação para o registo legado.
+- Não associa descrições parecidas ou ambíguas para evitar concluir objetos diferentes.
+- A correspondência integral de todas as entradas do catálogo antigo continua dependente de auditoria de IDs/localizações.
+- Cache PWA v141.
