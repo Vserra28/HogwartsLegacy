@@ -1,0 +1,1 @@
+v142 — Removida a entrada repetida «Jardim elevado com a sebe em forma de dragão — Accio» do painel «Outras recolhas» da missão Bem-vindo a Hogsmeade. Mantida a referência global v13.flyingpages.19 no Guia 100% para não perder a marcação; mantida separadamente a página da horta comunitária v13.flyingpages.17. Sem migração destrutiva de progresso. Cache v142.
