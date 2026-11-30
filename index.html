@@ -313,7 +313,7 @@ function missionChecklistFor(q,ci,qi,body){
   companionRoute103(body);
   // v112: um único painel por área, com os itens confirmados e os IDs já existentes.
   const tomes112=document.createElement('details');tomes112.className='area78';
-  const title112=document.createElement('summary');title112.textContent='📚 Hogsmeade — Tomes and Scrolls e arredores: 8 recolhas registadas';tomes112.appendChild(title112);
+  const title112=document.createElement('summary');title112.textContent='📚 Hogsmeade — Tomes and Scrolls e arredores: 9 entradas (1 espelho por confirmar)';tomes112.appendChild(title112);
   const note112=document.createElement('p');note112.className='guide-note';note112.textContent='Recolhe estes itens quando visitares a loja. Os três baús normais foram identificados pela jogadora em locais distintos: exterior esquerdo, quarto interior e zona elevada. A página voadora perto do teto é outra recolha, separada do baú elevado. O baú de olho do quarto não entra nesta contagem: fica para depois de aprenderes Desilusão. As duas páginas voadoras exteriores ainda precisam de confirmação como recolhas distintas; não as marques sem as encontrares. O espelho da zona sudeste foi agrupado por proximidade proposta, mas a correspondência exata com o campo atrás da loja ainda não foi verificada.';tomes112.appendChild(note112);
   [
    ['v111.hogsmeade.tomes.left.normalchest','Baú normal 1 — exterior, à esquerda da loja Tomes and Scrolls. Abre-o normalmente.'],
@@ -325,6 +325,10 @@ function missionChecklistFor(q,ci,qi,body){
    ['v13.flyingpages.2','Página voadora — campo atrás da loja. Usa Accio; faz apenas se passares por essa zona.'],
    ['v18.minipuzzle.1.16','Espelho de mariposa — zona sudeste de Hogsmeade, a norte da Chama de Flu Sul, junto a uma casa. Usa Lumos no espelho; procura a mariposa na zona relvada entre as casas à direita e regressa ao espelho. Localização agrupada provisoriamente com os arredores de Tomes and Scrolls; confirma no mapa antes de assinalar.']
   ].forEach(item=>tomes112.appendChild(guideCheck(item[0],item[1])));
+  // v139: mover o espelho anteriormente associado à Cabeça de Javali
+  // para Tomes and Scrolls, preservando o identificador original.
+  tomes112.appendChild(guideCheck('v18.minipuzzle.1.17',
+    'Espelho de mariposa — zona de Tomes and Scrolls e arredores (anteriormente descrito como beco junto à Cabeça de Javali). Usa Lumos. Localização da mariposa por reconfirmar no jogo. Este espelho pode corresponder a outra entrada já presente neste grupo; verifica antes de marcar.'));
   body.appendChild(tomes112);
   // v114: reagrupar as restantes páginas por local, sem alterar os IDs v13.
   // Reutiliza a lista existente; as entradas de Tomes and Scrolls já estão no painel acima.
@@ -409,7 +413,7 @@ function missionChecklistFor(q,ci,qi,body){
   // o espelho de mariposa existente e os três baús confirmados pela jogadora.
   const hogsHead118='🐗 Cabeça de Javali';
   const hogsHeadItems118=[];
-  const hogsHeadExisting118=new Set(['v13.revelio.3','v13.revelio.4','v18.minipuzzle.1.17']);
+  const hogsHeadExisting118=new Set(['v13.revelio.3','v13.revelio.4']);
   for(const [area118,entries118] of groups114){
     const keep118=[];
     for(const entry118 of entries118){

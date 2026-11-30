@@ -1,0 +1,1 @@
+v139: espelho com ID v18.minipuzzle.1.17 movido de Cabeça de Javali para Tomes and Scrolls e arredores. Identificador mantido. A equivalência com o espelho v18.minipuzzle.1.16 não foi confirmada; ambas as entradas ficam assinaladas para verificação, sem fusão destrutiva de progresso.
