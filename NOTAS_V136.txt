@@ -1,0 +1,1 @@
+V136 — Tomes and Scrolls e arredores: espelho sudeste de Hogsmeade agrupado provisoriamente no painel, reutilizando ID v18.minipuzzle.1.16; removido do painel de outras recolhas para evitar repetição. Duas páginas voadoras exteriores mantidas com aviso de verificação, sem apagar progresso. Cache v136.
