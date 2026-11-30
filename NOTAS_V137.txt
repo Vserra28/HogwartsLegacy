@@ -1,0 +1,5 @@
+v137 — The Old Fool
+- Espelho de mariposas agrupado com as outras três recolhas de The Old Fool, usando o ID original v18.minipuzzle.1.19.
+- Removido o painel separado que apresentava o espelho numa missão posterior.
+- Instruções para Lumos e aviso de regresso caso a porta esteja trancada.
+- Cache PWA v137; restantes IDs preservados.
