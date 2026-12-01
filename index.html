@@ -1922,6 +1922,42 @@ for(const [i,aliases] of Object.entries(mirrorAliases86)){
 }
 // Esconder do Guia 100% os espelhos agora colocados na História Principal.
 for(let i=0;i<20;i++)storyCollectibles51.add('v18.minipuzzle.1.'+i);
+
+// v143 — Trajeto inicial por casa. Reutiliza IDs existentes para não duplicar progresso.
+const houseRoute143={
+ Hufflepuff:[
+ ['v13.revelio.97','Entrada da sala comum — barris de Hufflepuff: usa Revelio junto aos barris, após a visita com Weasley.','Revelio'],
+ ['v13.revelio.96','Escadaria das cozinhas — livro de receitas dos elfos domésticos: usa Revelio no expositor durante a visita guiada.','Revelio'],
+ ['v34.hufflepuff.pear','Quadro da pera — junto à entrada das cozinhas: interage com a pera para abrir a passagem.','Interação']
+ ],
+ Ravenclaw:[
+ ['v84.gobstones.extra.2.0','Torre de Ravenclaw — busto branco junto à escadaria e à Chama de Flu: usa Revelio.','Revelio'],
+ ['v84.gobstones.extra.2.1','Entrada da sala comum — batente da porta com corvo dourado: usa Revelio.','Revelio']
+ ],
+ Gryffindor:[
+ ['v64.house.page.Gryffindor','Percurso com Weasley — retrato de Baruffio: usa Revelio ao passar pelo retrato.','Revelio']
+ ],
+ Slytherin:[
+ ['v64.house.page.Slytherin','Masmorras — estátua de Kelpie no trajeto com Weasley: usa Revelio.','Revelio']
+ ]
+};
+const originalChecklist143=missionChecklistFor;
+missionChecklistFor=function(q,ci,qi,body){
+ originalChecklist143(q,ci,qi,body);
+ if(q[0]!=='Welcome to Hogwarts'||!houseRoute143[house59])return;
+ const rows=houseRoute143[house59];
+ const panel=document.createElement('section');panel.className='mission-collection-panel';
+ const heading=document.createElement('h4');heading.textContent='🚶 Percurso desde a sala comum — '+house59;panel.append(heading);
+ const intro=document.createElement('p');intro.textContent='Segue a Professora Weasley sem te afastares da missão. Estas recolhas usam as mesmas chaves de progresso das outras secções; não representam novos colecionáveis.';panel.append(intro);
+ for(const [id,description,kind] of rows){
+  // Não repetir a mesma caixa se já estiver no painel desta missão.
+  const key='guide:'+id;
+  if(body.querySelector('[data-progress-key="'+key+'"]'))continue;
+  panel.append(guideCheck(id,kind+' — '+description));
+ }
+ if(panel.querySelector('label.quest-check'))body.append(panel);
+};
+
 build57();
 const renderBefore60=render;
 render=function(){const wasStory=document.body.classList.contains('story-screen');header60();renderBefore60();const isStory=current===0;document.body.classList.toggle('story-screen',isStory);nav.style.display=current===-1?'':'none';if(current!==-1&&current!==0&&current!==-2&&current!==3){const back85=document.createElement('button');back85.type='button';back85.className='story-back77';back85.textContent='← Voltar ao menu inicial';back85.onclick=()=>{current=-1;render();};content.prepend(back85);}if(isStory){const back=document.createElement('button');back.type='button';back.className='story-back77';back.textContent='← Voltar ao menu inicial';back.onclick=()=>{current=-1;render();};content.prepend(back);}if(wasStory!==isStory)window.scrollTo(0,0);};
