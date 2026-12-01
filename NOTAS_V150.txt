@@ -1,0 +1,1 @@
+Quadro da pera: mantém a entrada anterior em Bem-vindo a Hogwarts; remove a repetição do percurso de Fig e associa o ID Revelio ao ID anterior para preservar o visto. A interação e a página são agrupadas a pedido da utilizadora.
