@@ -613,7 +613,7 @@ function normTask(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u03
 const storyQuestNames=new Set(storyChapters.flatMap(ch=>ch.quests.map(q=>normTask(q[0]))));
 function storyQuestNameFromId(id){const m=String(id).match(/^(\d+)\.(\d+)$/);return m&&storyChapters[+m[1]]&&storyChapters[+m[1]].quests[+m[2]]?storyChapters[+m[1]].quests[+m[2]][0]:null}
 function canonicalQuestKey(label){const n=normTask(label);return storyQuestNames.has(n)?'quest:'+n:null}
-function guideCheck(id,label,linkedQuest){const mirrorMatch=/^v13\.mirrors\.([0-4])$/.exec(id);if(mirrorMatch)id='v18.minipuzzle.1.'+(15+Number(mirrorMatch[1]));const qName=linkedQuest||storyQuestNameFromId(id);const canonical=qName?('quest:'+normTask(qName)):null;const legacy='guide:'+id;const k=canonical||collectionKey141(id,label);if(canonical&&state[legacy]&&!state[canonical])state[canonical]=true;register57(k,label);const row=document.createElement('label');row.dataset.progressKey=k;row.className='quest-check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[k];cb.onchange=()=>{state[k]=cb.checked;state[legacy]=cb.checked;save()};const span=document.createElement('span');span.textContent=label;row.append(cb,span);return row}
+function guideCheck(id,label,linkedQuest){if(id==='v13.mirrors.6'){if(state['guide:'+id])state['guide:v18.minipuzzle.1.2']=true;id='v18.minipuzzle.1.2';}const mirrorMatch=/^v13\.mirrors\.([0-4])$/.exec(id);if(mirrorMatch)id='v18.minipuzzle.1.'+(15+Number(mirrorMatch[1]));const qName=linkedQuest||storyQuestNameFromId(id);const canonical=qName?('quest:'+normTask(qName)):null;const legacy='guide:'+id;const k=canonical||collectionKey141(id,label);if(canonical&&state[legacy]&&!state[canonical])state[canonical]=true;register57(k,label);const row=document.createElement('label');row.dataset.progressKey=k;row.className='quest-check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[k];cb.onchange=()=>{state[k]=cb.checked;state[legacy]=cb.checked;save()};const span=document.createElement('span');span.textContent=label;row.append(cb,span);return row}
 // v141: índice de correspondências exatas entre a checklist geral e as recolhas
 // individuais. Só se associa uma descrição se for única; evita falsos positivos.
 const syncLabels141=new Map();
@@ -1949,6 +1949,32 @@ const houseWake144={
  Gryffindor:{start:'Dormitório de Gryffindor → sala comum → Torre de Gryffindor → escadarias em direção ao Salão Central.',collect:[['v64.house.page.Gryffindor','Página Revelio — retrato de Baruffio no percurso inicial da casa; confirma se já a recolheste.']]},
  Slytherin:{start:'Dormitório de Slytherin → sala comum → masmorras → escadarias para o Salão Central.',collect:[['v64.house.page.Slytherin','Página Revelio — estátua de Kelpie nas masmorras, no percurso inicial da casa; confirma se já a recolheste.']]}
 };
+// v146 — percurso pedonal sugerido; desvios separados por zona.
+const routeCommon146=[
+ ['Salão Central (se passares pelo Anexo da Biblioteca)',[
+ ['v13.revelio.127','Fonte do Salão Central — atrás da fonte. Revelio.'],
+ ['v135.ronen.gregory.revelio','Estátua de Gregory, o Bajulador — Salão Central, junto às escadas na direção da sala de Poções. Usa Revelio para recolher a página.'],
+ ['v99.central.flying.courtyard','Página voadora — lado sudoeste do Salão Central, junto à porta para o Pátio da Transfiguração. Usa Accio na página que circula perto da estátua de Gregory.'],
+ ['v99.central.flying.fountain','Página voadora — zona central/nordeste do Salão Central, acima da fonte e das galerias. Olha para cima e usa Accio.']]],
+ ['Pátio da Transfiguração (desvio curto pelo pátio)',[
+ ['v13.revelio.69','Fonte com dragão no Pátio da Transfiguração. Revelio.'],
+ ['v13.flyingpages.26','Arco sudeste do Pátio da Transfiguração — estátua à esquerda. Levioso.'],
+ ['v13.flyingpages.20','Pátio da Transfiguração — página a voar pelo pátio. Accio.']]],
+ ['Torre de Defesa Contra as Artes das Trevas → sala de Fig',[
+ ['v13.revelio.64','Esqueleto de Augurey — da Chama de Flu da Torre de Defesa Contra as Artes das Trevas, desce as escadas em frente e depois as da direita; vitrina da ave. Revelio.'],
+ ['v13.revelio.66','Vitral da criatura serpentina — sai da sala de Hecat, desce à direita e procura o vitral azul junto ao esqueleto de rinoceronte. Revelio.'],
+ ['v13.flyingpages.21','Perto da Torre de Defesa Contra as Artes das Trevas — página voadora. Accio.'],
+ ['v18.minipuzzle.1.2','Espelho de mariposa — abaixo da Chama de Flu da Torre de Defesa; sobe até à esquerda da sala de Fig para encontrar a mariposa. Lumos.'],
+ ['v18.minipuzzle.1.8','Espelho de mariposa — corredor malcheiroso, porta no penúltimo piso das escadas da Torre de Defesa; mariposa no corredor à esquerda. Lumos.']]]
+];
+houseWake144.Hufflepuff.collect.push(['v34.hufflepuff.pear','Quadro da pera — fundo da escada em espiral, junto à entrada das cozinhas. Revelio.']);
+houseWake144.Ravenclaw.collect.push(
+ ['v18.minipuzzle.1.1','Espelho da mariposa — base da escadaria em espiral; mariposa no patamar superior. Lumos.'],
+ ['v87.ravenclaw.moth.chest','Baú normal — Torre de Ravenclaw, patamar superior junto às pinturas, no local onde encontraste a mariposa do espelho (confirmado durante o jogo).'],
+ ['v89.ravenclaw.levioso.corridor','Estátua de Levioso — página do Guia de Campo — No corredor da Torre de Ravenclaw que dá acesso à Grande Escadaria, antes de chegares às escadas. Usa Levioso na estátua e recolhe a página (localização confirmada durante o jogo).']);
+houseWake144.Gryffindor.collect.push(['v13.revelio.147','Mapa de Argyllshire — corredor abaixo da Torre dos Professores. Revelio.'],['v13.revelio.148','Estátua atrás das escadas junto ao mapa de Argyllshire. Revelio.']);
+houseWake144.Slytherin.collect.push(['v18.minipuzzle.1.7','Espelho de mariposa — corredor junto à casa de banho da sala comum; segue à esquerda, sobe as escadas e vira na segunda esquerda para procurar a mariposa. Lumos.']);
+
 const baseMissionChecklist=missionChecklistFor;
 function appendUniqueCollectible(panel, existingBody, id, label) {
  const item=guideCheck(id,label);
@@ -1981,7 +2007,12 @@ missionChecklistFor=function(q,ci,qi,body){
    for(const [id,label] of route.collect)added+=Number(appendUniqueCollectible(list,body,id,label));
    if(added){const h2=document.createElement('h4');h2.textContent='📍 Recolhas disponíveis neste percurso';panel.append(h2,list);}
   }
-  const note=document.createElement('p');note.className='guide-note';note.textContent='Segue o marcador da missão para falar com Fig. As recolhas exteriores da entrada do castelo são desvios opcionais.';panel.append(note);
+  for(const [zone,entries] of routeCommon146){
+   const group=document.createElement('section');const title=document.createElement('h4');title.textContent=zone;group.append(title);
+   for(const [id,label] of entries)appendUniqueCollectible(group,panel,id,label);
+   if(group.querySelector('label'))panel.append(group);
+  }
+  const note=document.createElement('p');note.className='guide-note';note.textContent='Percurso sugerido a pé: segue o marcador de Fig e recolhe apenas nas zonas por onde passares. Os desvios são opcionais. Baús de olho, portas trancadas e braseiros que exigem feitiços ainda não aprendidos ficam para mais tarde. Inventário de baús e sacos ainda incompleto.';panel.append(note);
   body.prepend(panel);
  }
  // Evita duas caixas para a mesma recolha dentro da mesma missão.

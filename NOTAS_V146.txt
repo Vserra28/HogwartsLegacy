@@ -1,0 +1,1 @@
+v146: amplia o percurso após Hogsmeade, por casa e zonas comuns; reutiliza IDs existentes. Percurso sugerido, não verificado em jogo; inventário de baús e sacos incompleto. Cache v146.
