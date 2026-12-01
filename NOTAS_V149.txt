@@ -1,0 +1,1 @@
+V149: remoção cronológica de repetições por identificador na História Principal; mantém dados e armazenamento. Testado em Chromium nas quatro casas. Duplicações com IDs diferentes e inventário incompleto ainda por verificar.

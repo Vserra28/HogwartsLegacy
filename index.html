@@ -2040,6 +2040,36 @@ missionChecklistFor=function(q,ci,qi,body){
  }
 };
 
+
+// v149: chronological ownership of collectible rows, independent of checked state.
+const firstStory149=new Map();
+function collectible149(row){const k=row.dataset.progressKey||'';return k&&!k.startsWith('quest:')&&/revelio|página|páginas|baú|saco de moedas|espelho|mariposa|estátua|chave dédala|quadro da pera|porta de aritmância/i.test(row.textContent);}
+function pruneStory149(root,owner,record=false){
+ const seen=new Set();
+ for(const row of root.querySelectorAll('label[data-progress-key]')){
+  if(!collectible149(row))continue;
+  const k=row.dataset.progressKey;
+  if(record&&!firstStory149.has(k))firstStory149.set(k,owner);
+  if(seen.has(k)||(firstStory149.has(k)&&firstStory149.get(k)!==owner))row.remove();
+  else seen.add(k);
+ }
+ for(const group of root.querySelectorAll('section, details')){
+  if(group.querySelector('label'))continue;
+  const h=group.querySelector(':scope > h4, :scope > summary');
+  if(h&&/Recolhas disponíveis|Salão Central \(se|Pátio da Transfiguração \(desvio|Torre de Defesa Contra as Artes das Trevas →/.test(h.textContent))group.remove();
+ }
+ for(const h of root.querySelectorAll('h4'))if(h.textContent.includes('Recolhas disponíveis neste percurso')&&!h.nextElementSibling?.querySelector('label')){h.nextElementSibling?.remove();h.remove();}
+}
+const rawMission149=missionChecklistFor, rawProgression149=progression43, rawSide149=chapterSidePanel132;
+for(let ci=0;ci<storyChapters.length;ci++)for(let qi=0;qi<storyChapters[ci].quests.length;qi++){
+ const q=storyChapters[ci].quests[qi], temp=document.createElement('div'), owner=ci+'.'+qi;
+ rawMission149(q,ci,qi,temp);rawProgression149(q,temp);if(ci===1&&qi===0)for(const panel of temp.querySelectorAll("section"))if(/Missão secundária — Como uma traça/i.test(panel.querySelector("h4")?.textContent||""))panel.remove();pruneStory149(temp,owner,true);
+ for(const item of chapterSideEntries132(ci,qi)){const panel=rawSide149(item,ci,qi);pruneStory149(panel,owner+':'+item.id,true);}
+}
+missionChecklistFor=function(q,ci,qi,body){rawMission149(q,ci,qi,body);pruneStory149(body,ci+'.'+qi);};
+progression43=function(q,body){rawProgression149(q,body);const ci=storyChapters.findIndex(c=>c.quests.includes(q));if(ci>=0)pruneStory149(body,ci+'.'+storyChapters[ci].quests.indexOf(q));};
+chapterSidePanel132=function(item,ci,qi){let panel;if(item.id==='lenora132'){const temp=document.createElement('div');rawMission149(storyChapters[ci].quests[qi],ci,qi,temp);panel=[...temp.querySelectorAll('section')].find(x=>/Missão secundária — Como uma traça/i.test(x.querySelector('h4')?.textContent||''));}panel=panel||rawSide149(item,ci,qi);pruneStory149(panel,ci+'.'+qi+':'+item.id);return panel;};
+
 build57();
 const renderBefore60=render;
 render=function(){const wasStory=document.body.classList.contains('story-screen');header60();renderBefore60();const isStory=current===0;document.body.classList.toggle('story-screen',isStory);nav.style.display=current===-1?'':'none';if(current!==-1&&current!==0&&current!==-2&&current!==3){const back85=document.createElement('button');back85.type='button';back85.className='story-back77';back85.textContent='← Voltar ao menu inicial';back85.onclick=()=>{current=-1;render();};content.prepend(back85);}if(isStory){const back=document.createElement('button');back.type='button';back.className='story-back77';back.textContent='← Voltar ao menu inicial';back.onclick=()=>{current=-1;render();};content.prepend(back);}if(wasStory!==isStory)window.scrollTo(0,0);};
