@@ -1,0 +1,1 @@
+v144: após Bem-vindo a Hogsmeade, O segredo do medalhão inicia no dormitório da casa selecionada. Painel por casa com percurso e recolhas já identificadas; reutilização de IDs, sem duplicação de progresso. Recolhas exteriores continuam opcionais. Não constitui levantamento completo de todos os trajetos.
