@@ -1,0 +1,1 @@
+v152: percurso ampliado, IDs anteriores preservados; novas entradas de localização sem correspondência confirmada usam IDs próprios. Baús normais e moedas ainda incompletos; percurso não testado no jogo.

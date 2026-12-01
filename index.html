@@ -1988,6 +1988,38 @@ routeCommon146[1][1].push(['v13.revelio.68','Página Revelio — quadro de Illyi
 routeCommon146[1][1].push(['v13.revelio.67','Página Revelio — armário do boggart, na divisão à direita das escadas do mesmo corredor, se estiver acessível.']);
 routeCommon146[0][1].push(['v13.revelio.130','Página Revelio — retrato de Sir Cadogan, desvio pelas escadas próximas de Adivinhação; no patamar superior, à direita.']);
 
+// v152 — percurso alargado; IDs existentes e desvios separados.
+houseWake144.Hufflepuff.start='Dormitório → barris → escadaria das cozinhas → Grande Escadaria inferior → átrio das ampulhetas → segue o marcador de Fig.';
+houseWake144.Hufflepuff.collect.push(
+ ['v13.revelio.123','Página Revelio — mesas das cozinhas, no centro da divisão. Desvio pelo quadro da pera.'],
+ ['v13.revelio.124','Página Revelio — alojamento dos elfos domésticos, no canto ao fundo das cozinhas.'],
+ ['verified.3.23','Baú de coleção — cozinhas, ao fundo da divisão.']);
+routeCommon146[1][1]=routeCommon146[1][1].filter(([id])=>id!=='v13.revelio.67');
+routeCommon146.unshift(
+ ['Grande Escadaria e átrio de entrada (se passares por esta zona)',[
+ ['v13.revelio.95','Página Revelio — Arquiteto de Hogwarts, estátua do leão no patamar acima da Chama de Flu.'],
+ ['v13.revelio.116','Página Revelio — Ampulhetas dos Pontos das Casas: usa Revelio diante das quatro ampulhetas gigantes no átrio.'],
+ ['v152.entrance.crest','Página Revelio — Brasão de Hogwarts, no átrio junto às portas do Grande Salão.'],
+ ['v105.seb.entrance.flying','Página voadora — átrio de entrada, junto ao teto e colunas. Accio.'],
+ ['v12.floo.Castelo — Grande Escadaria.2','Chama de Flu — Parte inferior da Grande Escadaria.']]],
+ ['Grande Salão e pátios (desvios opcionais)',[
+ ['v13.revelio.113','Página Revelio — teto encantado, entre as mesas de Gryffindor e Ravenclaw.'],
+ ['v13.revelio.114','Página Revelio — púlpito da coruja, fundo do Grande Salão.'],
+ ['v13.revelio.115','Página Revelio — gárgula no pátio à direita do Grande Salão.'],
+ ['v18.minipuzzle.1.6','Espelho de mariposa — exterior do Grande Salão; mariposa atrás dos lugares dos professores. Lumos.'],
+ ['v18.minipuzzle.1.5','Espelho de mariposa — parede baixa do Pátio do Viaduto; mariposa no extremo direito da galeria coberta, acima das escadas. Lumos.'],
+ ['v12.floo.Castelo — Grande Salão.1','Chama de Flu — Grande Salão.'],
+ ['v12.floo.Castelo — Grande Salão.2','Chama de Flu — Pátio do Viaduto.']]]);
+routeCommon146[routeCommon146.length-1][1].push(['v13.flyingpages.23','Página voadora — sobre a sala de Encantamentos. Accio.'],['v13.flyingpages.24','Estátua Levioso — corredor junto à porta do gabinete de Ronen, à direita.'],['verified.3.27','Baú de coleção — sala do Professor Fig, sobre a mesa no canto esquerdo.'],['v12.floo.Castelo — Ala de Astronomia.4','Chama de Flu — Sala do Professor Fig.']);
+
+// Recolhas adicionais com localização descrita; desvios, não objetivos obrigatórios.
+routeCommon146[1][1].push(
+ ['v152.greathall.flying.courtyard','Página voadora — pátio do Grande Salão, acima da gárgula. Accio.'],
+ ['v152.quadrangle.flying','Página voadora — Pátio do Quadrilátero, em redor da árvore grande. Accio.'],
+ ['v152.entrance.levioso','Estátua Levioso — escadas junto ao brasão, no átrio de entrada.'],
+ ['v152.viaduct.levioso','Estátua Levioso — galeria coberta do Pátio do Viaduto, junto à pintura de fénix.'],
+ ['v152.quadrangle.levioso','Estátua Levioso — percurso elevado a sul da Chama de Flu do Pátio do Quadrilátero.']);
+routeCommon146[0][1].push(['v152.grandstairs.flying','Página voadora — em redor do pilar central da Grande Escadaria. Accio.']);
 const baseMissionChecklist=missionChecklistFor;
 function appendUniqueCollectible(panel, existingBody, id, label) {
  const item=guideCheck(id,label);
@@ -2025,7 +2057,7 @@ missionChecklistFor=function(q,ci,qi,body){
    for(const [id,label] of entries)appendUniqueCollectible(group,panel,id,label);
    if(group.querySelector('label'))panel.append(group);
   }
-  const note=document.createElement('p');note.className='guide-note';note.textContent='Segue o marcador de Fig a pé. As recolhas estão agrupadas por zona; os desvios interiores são opcionais e não representam uma ordem obrigatória. Baús de olho, portas trancadas e braseiros que exigem feitiços ainda não aprendidos ficam para mais tarde. Inventário de baús e sacos ainda incompleto.';panel.append(note);
+  const note=document.createElement('p');note.className='guide-note';note.textContent='Segue o marcador de Fig a pé. As recolhas estão agrupadas por zona; os desvios interiores são opcionais e não representam uma ordem obrigatória. Baús de olho, portas trancadas e braseiros que exigem feitiços ainda não aprendidos ficam para mais tarde. Portas de Aritmância: segue primeiro a secção de instruções do guia. Usa Revelio para localizar baús normais e sacos; inventário individual ainda incompleto.';panel.append(note);
   body.prepend(panel);
  }
  // Evita duas caixas para a mesma recolha dentro da mesma missão.
@@ -2041,7 +2073,7 @@ missionChecklistFor=function(q,ci,qi,body){
 
 // v149: chronological ownership of collectible rows, independent of checked state.
 const firstStory149=new Map();
-function collectible149(row){const k=row.dataset.progressKey||'';return k&&!k.startsWith('quest:')&&/revelio|página|páginas|baú|saco de moedas|espelho|mariposa|estátua|chave dédala|quadro da pera|porta de aritmância/i.test(row.textContent);}
+function collectible149(row){const k=row.dataset.progressKey||'';return k&&!k.startsWith('quest:')&&/revelio|página|páginas|baú|saco de moedas|espelho|mariposa|estátua|chave dédala|quadro da pera|porta de aritmância|chama de flu/i.test(row.textContent);}
 function pruneStory149(root,owner,record=false){
  const seen=new Set();
  for(const row of root.querySelectorAll('label[data-progress-key]')){
