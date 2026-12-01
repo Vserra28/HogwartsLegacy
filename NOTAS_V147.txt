@@ -1,0 +1,1 @@
+v147: recolhas exteriores movidas para encontro com Natty (desvio opcional); páginas Revelio adicionais e aliases inequívocos. Fontes: https://www.powerpyx.com/hogwarts-legacy-all-revelio-pages-locations/ . Percursos e acessibilidade não testados no jogo; baús e sacos ainda incompletos.
