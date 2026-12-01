@@ -1941,50 +1941,57 @@ const houseRoute143={
  ['v64.house.page.Slytherin','Masmorras — estátua de Kelpie no trajeto com Weasley: usa Revelio.','Revelio']
  ]
 };
-const originalChecklist143=missionChecklistFor;
-missionChecklistFor=function(q,ci,qi,body){
- originalChecklist143(q,ci,qi,body);
- if(q[0]!=='Welcome to Hogwarts'||!houseRoute143[house59])return;
- const rows=houseRoute143[house59];
- const panel=document.createElement('section');panel.className='mission-collection-panel';
- const heading=document.createElement('h4');heading.textContent='🚶 Percurso desde a sala comum — '+house59;panel.append(heading);
- const intro=document.createElement('p');intro.textContent='Segue a Professora Weasley sem te afastares da missão. Estas recolhas usam as mesmas chaves de progresso das outras secções; não representam novos colecionáveis.';panel.append(intro);
- for(const [id,description,kind] of rows){
-  // Não repetir a mesma caixa se já estiver no painel desta missão.
-  const key='guide:'+id;
-  if(body.querySelector('[data-progress-key="'+key+'"]'))continue;
-  panel.append(guideCheck(id,kind+' — '+description));
- }
- if(panel.querySelector('label.quest-check'))body.append(panel);
-};
-
-// v144 — Reinício narrativo após Bem-vindo a Hogsmeade.
-// A personagem acorda no dormitório da casa escolhida antes de O segredo do medalhão.
-// Os IDs de recolhas são reutilizados; não criamos páginas ou baús fictícios.
+// v145 — Uma única extensão para os trajetos das quatro casas.
+// A mesma chave de progresso é utilizada nas várias vistas.
 const houseWake144={
  Hufflepuff:{start:'Dormitório de Hufflepuff → sala comum dos barris → corredor das cozinhas → escadarias para o Salão Central.',collect:[['v13.revelio.97','Página Revelio — barris da entrada da sala comum de Hufflepuff. Se já a recolheste na visita anterior, mantém o visto.'],['v13.revelio.96','Página Revelio — livro de receitas dos elfos domésticos, na escadaria das cozinhas. Recolhe apenas se ainda estiver por fazer.'],['v127.hufflepuff.pear.chest','Baú normal — corredor junto ao quadro da pera, perto da sala comum. Verifica-o antes de seguires para o Salão Central.']]},
  Ravenclaw:{start:'Dormitório de Ravenclaw → sala comum → escadarias da Torre de Ravenclaw → percurso para o Salão Central.',collect:[['v84.gobstones.extra.2.0','Página Revelio — busto branco junto à escadaria da Torre de Ravenclaw. Se já foi recolhida, o visto é o mesmo.'],['v84.gobstones.extra.2.1','Página Revelio — batente da porta com corvo dourado, na entrada da sala comum.']]},
  Gryffindor:{start:'Dormitório de Gryffindor → sala comum → Torre de Gryffindor → escadarias em direção ao Salão Central.',collect:[['v64.house.page.Gryffindor','Página Revelio — retrato de Baruffio no percurso inicial da casa; confirma se já a recolheste.']]},
  Slytherin:{start:'Dormitório de Slytherin → sala comum → masmorras → escadarias para o Salão Central.',collect:[['v64.house.page.Slytherin','Página Revelio — estátua de Kelpie nas masmorras, no percurso inicial da casa; confirma se já a recolheste.']]}
 };
-const originalChecklist144=missionChecklistFor;
+const baseMissionChecklist=missionChecklistFor;
+function appendUniqueCollectible(panel, existingBody, id, label) {
+ const item=guideCheck(id,label);
+ const key=item.dataset.progressKey;
+ if(key && (existingBody.querySelectorAll('label[data-progress-key]').length > 0) &&
+    [...existingBody.querySelectorAll('label[data-progress-key]')].some(row=>row.dataset.progressKey===key))return false;
+ if(key && [...panel.querySelectorAll('label[data-progress-key]')].some(row=>row.dataset.progressKey===key))return false;
+ panel.appendChild(item);
+ return true;
+}
 missionChecklistFor=function(q,ci,qi,body){
- originalChecklist144(q,ci,qi,body);
- if(q[0]!=='The Locket’s Secret')return;
- const route=houseWake144[house59];
- const panel=document.createElement('section');panel.className='mission-collection-panel';
- const h=document.createElement('h4');h.textContent='🌅 Depois de Hogsmeade — acordas na sala comum de '+house59;panel.append(h);
- const intro=document.createElement('p');intro.textContent='Depois de «Bem-vindo a Hogsmeade», a história recomeça no dormitório da casa escolhida. O trajeto seguinte começa aqui, e não na entrada exterior do castelo.';panel.append(intro);
- if(route){
-  const path=document.createElement('p');path.className='guide-note';path.textContent='🚶 Percurso: '+route.start;panel.append(path);
-  const h2=document.createElement('h4');h2.textContent='📍 Recolhas já identificadas neste setor (sem repetir progresso)';panel.append(h2);
-  for(const [id,label] of route.collect){
-   const check=guideCheck(id,label);
-   if(!body.querySelector('[data-progress-key="'+check.dataset.progressKey+'"]'))panel.append(check);
-  }
+ baseMissionChecklist(q,ci,qi,body);
+ if(q[0]==='Welcome to Hogwarts' && houseRoute143[house59]){
+  const panel=document.createElement('section');panel.className='mission-collection-panel';
+  const heading=document.createElement('h4');heading.textContent='🚶 Percurso desde a sala comum — '+house59;panel.append(heading);
+  const intro=document.createElement('p');intro.textContent='Segue a Professora Weasley sem te afastares da missão. Os vistos são partilhados com as restantes secções.';panel.append(intro);
+  let added=0;
+  for(const [id,description,kind] of houseRoute143[house59])added+=Number(appendUniqueCollectible(panel,body,id,kind+' — '+description));
+  if(added)body.append(panel);
  }
- const note=document.createElement('p');note.className='guide-note';note.textContent='Segue o marcador da missão para falar com Fig. As duas recolhas da entrada exterior do castelo são um desvio opcional, não fazem parte do caminho desde o dormitório. Não são adicionados colecionáveis sem localização confirmada.';panel.append(note);
- body.insertBefore(panel,body.firstChild);
+ if(q[0]==='The Locket’s Secret'){
+  const route=houseWake144[house59];
+  const panel=document.createElement('section');panel.className='mission-collection-panel';
+  const h=document.createElement('h4');h.textContent='🌅 Depois de Hogsmeade — acordas na sala comum de '+house59;panel.append(h);
+  const intro=document.createElement('p');intro.textContent='Depois de «Bem-vindo a Hogsmeade», acordas no dormitório da casa escolhida.';panel.append(intro);
+  if(route){
+   const path=document.createElement('p');path.className='guide-note';path.textContent='🚶 Percurso: '+route.start;panel.append(path);
+   let added=0;
+   const list=document.createElement('div');
+   for(const [id,label] of route.collect)added+=Number(appendUniqueCollectible(list,body,id,label));
+   if(added){const h2=document.createElement('h4');h2.textContent='📍 Recolhas disponíveis neste percurso';panel.append(h2,list);}
+  }
+  const note=document.createElement('p');note.className='guide-note';note.textContent='Segue o marcador da missão para falar com Fig. As recolhas exteriores da entrada do castelo são desvios opcionais.';panel.append(note);
+  body.prepend(panel);
+ }
+ // Evita duas caixas para a mesma recolha dentro da mesma missão.
+ // Não elimina referências noutras secções, que partilham a chave.
+ const seen=new Set();
+ for(const row of body.querySelectorAll('label[data-progress-key]')){
+  const key=row.dataset.progressKey;
+  if(!key)continue;
+  if(seen.has(key))row.remove();else seen.add(key);
+ }
 };
 
 build57();

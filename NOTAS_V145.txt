@@ -1,0 +1,1 @@
+v145: extensão única de percursos por casa; prevenção de caixas duplicadas por chave de progresso dentro de cada missão; remoção de notas históricas do pacote. Os identificadores de progresso e conteúdo existente são preservados. Revisão semântica global das localizações ainda pendente.
