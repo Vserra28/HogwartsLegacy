@@ -1,0 +1,1 @@
+V148: corrigido o âmbito de revelioDetail, que impedia a inicialização. Cache atualizada. Sem alterações aos IDs.
